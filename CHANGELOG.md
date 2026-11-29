@@ -4,6 +4,16 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.0.2] – 2026-11-29
+
+One change.
+
+### Changed
+
+- Learners whose Moodle language Tarsus does not support now get the coach in English. Until now, they got it in German. Tarsus supports English, German, French, Spanish, Italian, Dutch, Turkish, Ukrainian, Russian, Arabic, Hebrew, Chinese and Japanese; for learners with one of these languages nothing changes.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.0.1] – 2026-11-28
 
 Two small fixes.

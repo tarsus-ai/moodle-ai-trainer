@@ -24,8 +24,8 @@ namespace mod_tarsuscoach\local\support;
  * adds adaptive quizzes; Build Knowledge (LEARN) adds the full coach with
  * the audio explainer, voice input, the agent (AI-driven) mode and the
  * live interaction; Pay as you grow (PAYG) has access to everything. The matrix in {@see FEATURES}
- * is the table "Funktionen je Paket" of the Tarsus partner agreement
- * (tarsus.ai/impressum/partnervereinbarung, 12 November 2026); the partner
+ * is the table of features per package of the Tarsus partner agreement
+ * (12 November 2026); the partner
  * has to enforce the booked package in the integration, so everything the
  * plugin offers goes through {@see allows()}.
  *

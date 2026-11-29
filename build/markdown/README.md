@@ -5,7 +5,7 @@ answer options, feedback, sources) exactly the way the Tarsus app does: with
 React-Markdown's pipeline - CommonMark, GitHub tables, strikethrough, task
 lists and footnotes (remark-gfm) - and formulas with KaTeX (remark-math,
 rehype-katex). The server sends the Markdown untouched; the browser renders
-it with `assets/js/vendor/tarsus-markdown.min.js`.
+it with `amd/src/markdown-lazy.js` (built to `amd/build/markdown-lazy.min.js`).
 
 Safety follows React-Markdown: HTML written in a text is shown as text, and
 link or image addresses other than http(s), mailto, irc(s), xmpp or relative

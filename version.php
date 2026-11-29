@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Tarsus for Moodle: the AI learning coach as an activity.
+ * Tarsus coach: the AI learning coach as a Moodle activity.
  *
  * @package    mod_tarsuscoach
  * @copyright  2026 Tarsus GmbH
@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_tarsuscoach';
-$plugin->version = 2026112900;
-$plugin->release = '2.0.2';
+$plugin->version = 2026112901;
+$plugin->release = '2.1.0';
 $plugin->requires = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_STABLE;

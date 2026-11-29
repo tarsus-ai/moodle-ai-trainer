@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://tarsus.ai"><img src="https://framerusercontent.com/images/bhXmm51vAp3AcBXb7St6VJakI4.webp" alt="The Tarsus AI learning coach: a course with learning goals, explanation cards, exercises and progress" width="920"></a>
+  <img src="https://framerusercontent.com/images/bhXmm51vAp3AcBXb7St6VJakI4.webp" alt="The Tarsus AI learning coach: a course with learning goals, explanation cards, exercises and progress" width="920">
 </p>
 
-<h1 align="center">Tarsus for Moodle</h1>
+<h1 align="center">Tarsus coach</h1>
 
 <p align="center">
   <b>The Tarsus AI learning coach as an activity in every Moodle course.</b><br>
@@ -13,18 +13,14 @@
 <p align="center">
   <a href="https://github.com/tarsus-ai/moodle-ai-trainer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tarsus-ai/moodle-ai-trainer?label=release&color=1f4e79"></a>
   <img alt="Moodle 4.5 to 5.3" src="https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012">
-  <img alt="Languages" src="https://img.shields.io/badge/UI-English%20%7C%20Deutsch-555">
   <a href="LICENSE"><img alt="Licence GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-2e7d32"></a>
 </p>
 
 <p align="center">
-  <a href="https://tarsus.ai">Website</a> ·
-  <a href="https://tarsus.ai/funktionen">Features</a> ·
   <a href="#getting-access">Get access</a> ·
   <a href="https://github.com/tarsus-ai/moodle-ai-trainer/releases/latest">Download</a> ·
   <a href="#installation">Install</a> ·
-  <a href="#watch">Videos</a> ·
-  <a href="https://www.youtube.com/@tarsus-ai">YouTube</a>
+  <a href="https://github.com/tarsus-ai/moodle-ai-trainer/issues">Report a problem</a>
 </p>
 
 ---
@@ -32,11 +28,11 @@
 > [!NOTE]
 > **Version 2.0.0 replaces 1.0.0 and 1.0.1.** Those were called `mod_tarsus`, a name another Moodle plugin also uses, and their live call page was not sealed off from Moodle. Version 2.0.0 is *Tarsus coach* (`mod_tarsuscoach`), a plugin of its own: installed 1.0.0 or 1.0.1? See [Updating](#updating).
 
-Tarsus is an AI learning coach for training providers, companies and universities. It explains, lets learners practise, talks with them and answers their questions – always from the organisation's own documents, at the right level for each person. **Tarsus for Moodle** brings this coach into Moodle as an activity (`mod_tarsuscoach`): a *Tarsus coach* activity sits in a course section like a quiz or a forum, uses only the course material the teacher has indexed and included, and reports to Moodle's gradebook and activity completion. The conversations run in the Tarsus brain; the plugin shows exactly what Tarsus sends and keeps only the figures Moodle needs. It is the same coach as [Tarsus for ILIAS](https://github.com/tarsus-ai/ilias-ai-trainer).
+Tarsus is an AI learning coach for training providers, companies and universities. It explains, lets learners practise, talks with them and answers their questions – always from the organisation's own documents, at the right level for each person. The **Tarsus coach** plugin brings this coach into Moodle as an activity (`mod_tarsuscoach`): a *Tarsus coach* activity sits in a course section like a quiz or a forum, uses only the course material the teacher has indexed and included, and reports to Moodle's gradebook and activity completion. The conversations run in the Tarsus brain; the plugin shows exactly what Tarsus sends and keeps only the figures Moodle needs. It is the same coach as in the Tarsus plugin for ILIAS.
 
 > This repository contains **no API keys and no brain IDs**. The plugin starts in demo mode; the credentials for a real brain are entered in Moodle's site administration and stay in the Moodle database – the browsers of learners and teachers never receive the API key. See [Getting access](#getting-access).
 
-**Contents** · [What the coach does](#what-the-coach-does) · [Inside Moodle](#inside-moodle) · [Watch](#watch) · [Getting access](#getting-access) · [Requirements](#requirements) · [Installation](#installation) · [Updating](#updating) · [If something does not work](#if-something-does-not-work) · [Configuration](#configuration) · [Packages, AI credits and the monthly limit](#packages-ai-credits-and-the-monthly-limit) · [Interaction types](#interaction-types) · [Grades and completion](#grades-and-completion) · [Backup, restore and course reset](#backup-restore-and-course-reset) · [Accessibility](#accessibility-screen-readers-and-keyboard) · [Data and privacy](#data-and-privacy) · [Development](#development) · [Licence](#licence)
+**Contents** · [What the coach does](#what-the-coach-does) · [Inside Moodle](#inside-moodle) · [Getting access](#getting-access) · [Requirements](#requirements) · [Installation](#installation) · [Updating](#updating) · [If something does not work](#if-something-does-not-work) · [Configuration](#configuration) · [Packages, AI credits and the monthly limit](#packages-ai-credits-and-the-monthly-limit) · [Interaction types](#interaction-types) · [Grades and completion](#grades-and-completion) · [Backup, restore and course reset](#backup-restore-and-course-reset) · [Accessibility](#accessibility-screen-readers-and-keyboard) · [Data and privacy](#data-and-privacy) · [Development](#development) · [Licence](#licence)
 
 ## What the coach does
 
@@ -67,7 +63,7 @@ With the *AI-driven* interaction type the coach answers inside Moodle with such 
 
 ### The right level for every person
 
-The coach adapts to the **DQR level**, the **taxonomy stage** (Anderson & Krathwohl), the **learning pace**, the **target group** and the **thinking level** that the teacher sets per activity. Which task comes next is decided from the learner's answers – the same ideas as in item response theory – so strong learners are stretched and nobody is left behind. With **accessible content** switched on, the coach describes in words what pictures and diagrams show, for learners who use a screen reader. Read more in the Tarsus [Praxiswissen](https://tarsus.ai/praxiswissen) articles and watch the explainers under [Watch](#watch).
+The coach adapts to the **DQR level**, the **taxonomy stage** (Anderson & Krathwohl), the **learning pace**, the **target group** and the **thinking level** that the teacher sets per activity. Which task comes next is decided from the learner's answers – the same ideas as in item response theory – so strong learners are stretched and nobody is left behind. With **accessible content** switched on, the coach describes in words what pictures and diagrams show, for learners who use a screen reader.
 
 ## Inside Moodle
 
@@ -96,7 +92,7 @@ The coach adapts to the **DQR level**, the **taxonomy stage** (Anderson & Krathw
 - **Spoken questions:** *Switch to voice input*, record, listen back, send – the answer shows the recording and the text Tarsus heard.
 - **Live interaction:** a voice call with the AI trainer. The call runs sealed off from Moodle, like the AI trainer's other pages; the microphone is recorded by the plugin and passed on to the call.
 - **Screen readers and keyboard:** everything works without a mouse, and screen readers hear the answers, the results and every step – see [Accessibility](#accessibility-screen-readers-and-keyboard).
-- **English and German**, following the user's language in Moodle. The coach answers in the learner's language when Tarsus supports it (13 languages) and in English otherwise. A **help button** opens the support links and videos the administrator configured.
+- **English**, and further interface languages through Moodle's language packs (a German translation exists). The coach answers in the learner's language when Tarsus supports it (13 languages) and in English otherwise. A **help button** opens the support links and videos the administrator configured.
 - **Dark colour mode:** where Moodle shows a page dark, the coach, its panels and the plugin's pages are dark too – in Moodle 5.3 once the administrator switches on *Enable colour modes* in the Boost theme's *Experimental settings* and a person chooses *Dark*.
 
 ### For teachers
@@ -124,41 +120,12 @@ The buttons above the coach open panels that slide in from the right, as in Tars
 - **Guardrails** on every outbound call: kill switch, circuit breaker, monthly limit and rate limit.
 - **Demo mode** answers with built-in samples, so every screen can be tried before an API key exists.
 
-## Watch
-
-Explainers from the [Tarsus YouTube channel](https://www.youtube.com/@tarsus-ai/videos) (German):
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <a href="https://www.youtube.com/watch?v=JuZLVYBUBLA"><img src="https://img.youtube.com/vi/JuZLVYBUBLA/hqdefault.jpg" alt="Tarsus | So funktioniert die Tarsus Architektur" width="300"></a><br>
-      <b>How the Tarsus architecture works</b><br><sub>What happens between a learner's question and the coach's answer</sub>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://www.youtube.com/watch?v=kXTSVUBS9GQ"><img src="https://img.youtube.com/vi/kXTSVUBS9GQ/hqdefault.jpg" alt="E-Learning vs. Rapid Learning" width="300"></a><br>
-      <b>E-learning vs. rapid learning</b><br><sub>Why generating the course in the dialogue beats producing it up front</sub>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://www.youtube.com/watch?v=NSif7VgL_w4"><img src="https://img.youtube.com/vi/NSif7VgL_w4/hqdefault.jpg" alt="Tarsus KI-Lerncoach | Bei BZEcom mit Daniel Hobein" width="300"></a><br>
-      <b>Tarsus in practice</b><br><sub>The AI learning coach at BZEcom, with Daniel Hobein</sub>
-    </td>
-  </tr>
-</table>
-
-The ideas behind the coach, explained in short articles with videos:
-
-- **[Item response theory with AI](https://tarsus.ai/praxiswissen/item-response-theory)** – why the coach weighs ability and task difficulty instead of counting right answers, and how that picks the next task.
-- **[Taxonomies in e-learning](https://tarsus.ai/praxiswissen/dihk-taxonomie-stufen)** – thinking levels and knowledge types after Anderson & Krathwohl, and the "knowledge cube" the coach uses to see strengths, gaps and learning paths.
-- **[The learning rate](https://tarsus.ai/praxiswissen/lernrate-adaptives-lernen)** – how adaptive learning updates a learner's level after each answer, and why surprising answers count more.
-- **[DQR levels](https://tarsus.ai/praxiswissen/dqr-niveaus)** · **[Avoiding AI hallucinations](https://tarsus.ai/praxiswissen/ki-halluzinationen)** · **[Exam simulations](https://tarsus.ai/praxiswissen/pruefungssimulation-erstellen)** · all articles: [Praxiswissen](https://tarsus.ai/praxiswissen)
-
 ## Getting access
 
-The plugin needs a Tarsus brain: the address of the Tarsus server (the *base URL*), an **API key** and a **brain ID** – or, for existing Tarsus customers, a **license key** in place of the brain ID. Tarsus sends these to your organisation; they are not in this repository and not in any release. Tarsus activates keys and brains by hand; there are no private test brains, only a sandbox brain shared by all partners on which every request is billed like any other.
+The plugin needs a Tarsus brain: the address of the Tarsus server (the *base URL*), an **API key** and a **brain ID** – or, for existing Tarsus customers, a **license key** in place of the brain ID. They are not in this repository and not in any release. Tarsus activates keys and brains by hand; there are no private test brains, only a sandbox brain shared by all partners on which every request is billed like any other.
 
-- **Request access:** write to [info@tarsus.ai](mailto:info@tarsus.ai?subject=Tarsus%20for%20Moodle) or [book an introductory call](https://outlook.office.com/book/Erstgespraech@tarsus.ai/). More about the product on [tarsus.ai](https://tarsus.ai).
-- **Try the coach first:** a free account on [zero.tarsus.ai](https://zero.tarsus.ai/) lets you upload your own documents and talk to the coach before anything is installed.
-- **On-premise:** Tarsus can also deploy the entire Tarsus stack on your own infrastructure if your organisation requires it. [Talk to us](mailto:info@tarsus.ai?subject=Tarsus%20on-premise).
+- **New customers** buy access on the plugin's page in Moodle Marketplace. Tarsus then sends the details by e-mail.
+- **Organisations that already work with Tarsus** – directly or through a Tarsus partner – enter the details they received.
 - **Packages:** Ask Question, Knowledge Test, Build Knowledge or Pay as you grow – see [Packages, AI credits and the monthly limit](#packages-ai-credits-and-the-monthly-limit).
 
 Until a brain is configured the plugin runs in **demo mode** with simulated answers, so administrators and teachers can explore every screen.
@@ -374,7 +341,7 @@ Per activity, teachers set the modes, the interaction type, the thinking level, 
 
 ## Packages, AI credits and the monthly limit
 
-The package the customer booked is recorded on the *Plan & credits* page. The plugin implements the rules of the [Tarsus partner agreement](https://tarsus.ai/impressum/partnervereinbarung): a customer reaches only the features of the booked package, and existing Tarsus customers are recognised by their license key. The figures are editable for custom agreements.
+The package the customer booked is recorded on the *Plan & credits* page. The plugin implements the rules of the Tarsus partner agreement: a customer reaches only the features of the booked package, and existing Tarsus customers are recognised by their license key. The figures are editable for custom agreements.
 
 **Features per package** – each package contains the one before it:
 
@@ -390,9 +357,9 @@ The package the customer booked is recorded on the *Plan & credits* page. The pl
 
 The package is enforced everywhere: features outside it are locked in the activity settings, hidden from the learner's mode switch and refused by the server. While no package is set on a live connection, the administration pages say so – until then Build Knowledge is assumed.
 
-**AI credits come from the brain only.** Tarsus counts the AI credits of every request itself (fractions included – a step can cost 1.57 credits) and reports them per brain. The plugin fetches this figure – at most once a minute while people use the coach, from the scheduled task, and with *Refresh usage from the brain* on the *Status* page – and uses it for the monthly limit, the warnings and the cost. It does not count or estimate credits itself. What each kind of request costs is decided by Tarsus; the public overview is at [tarsus.ai/ki-interaktionen](https://tarsus.ai/ki-interaktionen). A higher **thinking level** (1–4, set per activity, 4 by default) gives more thorough answers and costs more credits.
+**AI credits come from the brain only.** Tarsus counts the AI credits of every request itself (fractions included – a step can cost 1.57 credits) and reports them per brain. The plugin fetches this figure – at most once a minute while people use the coach, from the scheduled task, and with *Refresh usage from the brain* on the *Status* page – and uses it for the monthly limit, the warnings and the cost. It does not count or estimate credits itself. What each kind of request costs is decided by Tarsus. A higher **thinking level** (1–4, set per activity, 4 by default) gives more thorough answers and costs more credits.
 
-- The subscription packages include 100,000 AI credits per **calendar month** (editable); Pay as you grow includes none. Included credits do not carry over. Credits beyond them are charged at the agreed price (0.32 EUR flat for partner customers unless agreed otherwise).
+- The subscription packages include 100,000 AI credits per **calendar month** (editable); Pay as you grow includes none. Included credits do not carry over. Credits beyond them are charged at the agreed price.
 - **License key:** an existing Tarsus customer enters the license key next to the API key. Every call then carries the API key and the license key – and no brain ID, the two forms never mix – and the status pages show that Tarsus bills this customer directly; no partner price is applied.
 - The **monthly limit** is the most AI credits the installation may spend per calendar month. It defaults to the included amount; `0` means no limit. Once it is reached, AI requests are refused with a clear message for learners and a banner for teachers and administrators. At 50 %, 75 %, 90 % and 100 % a banner appears and one e-mail per threshold and month goes to the configured recipients (or the site's administrator address). Raising the limit takes effect at once; lowering it shows what has already been used and asks for confirmation.
 
@@ -532,7 +499,7 @@ db/                        tables, upgrade steps, capabilities, external functio
 assets/                    pictures, the demo mode's pages, KaTeX's stylesheet and fonts
 build/markdown/            the renderer's sources: React-Markdown's pipeline with KaTeX (npm ci && npm run build writes amd/src/markdown-lazy.js)
 tests/                     PHPUnit tests, Behat features and the test data generator
-lang/                      en, de
+lang/                      en (other languages: Moodle's language packs; the German file is in docs/translations)
 docs/screenshots/          the pictures in this README (not in the release zip)
 ```
 
@@ -550,6 +517,6 @@ Issues and pull requests are welcome.
 
 ## Licence
 
-GPL-3.0-or-later – see [LICENSE](LICENSE). © 2026 Tarsus GmbH, [tarsus.ai](https://tarsus.ai).
+GPL-3.0-or-later – see [LICENSE](LICENSE). © 2026 Tarsus GmbH.
 
 <p align="center"><sub>Our goal is to make high-quality education as accessible as Netflix.</sub></p>

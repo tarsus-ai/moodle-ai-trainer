@@ -4,6 +4,26 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.1.0] – 2026-11-29
+
+Ready for Moodle Marketplace. The coach works as before.
+
+### Changed
+
+- The plugin ships with its English texts only, as Moodle Marketplace asks. Other languages come with Moodle's language packs; German sites receive the German texts with their German language pack (*Site administration › Language › Language packs*, which keeps itself up to date).
+- The plugin is called *Tarsus coach* everywhere, also in the release titles.
+- The README explains how to get access: on the plugin's page in Moodle Marketplace, or with the details an organisation already has from Tarsus or a Tarsus partner.
+
+### Fixed
+
+- Every function documents all its parameters in the form Moodle's PHPDoc check reads, the English texts are in the order Moodle's code checker expects, and every file carries the GPL notice and its copyright. moodle-plugin-ci, the tool Moodle Marketplace checks plugins with, now finds nothing.
+
+### Added
+
+- moodle-plugin-ci runs on every push: Moodle 4.5 and 5.3, each on PostgreSQL, MySQL and MariaDB.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.0.2] – 2026-11-29
 
 One change.

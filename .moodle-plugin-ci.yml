@@ -1,0 +1,5 @@
+# moodle-plugin-ci: the repository-only folders are not part of the plugin.
+filter:
+  notPaths:
+    - docs
+    - build/markdown/node_modules

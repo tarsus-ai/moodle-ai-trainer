@@ -60,6 +60,8 @@ final class usage_meter
      * Requests and credits per day since a point in time, oldest first,
      * keyed by Y-m-d (days without usage are absent).
      *
+     * @param int $since The start of the period (Unix time).
+     * @param int|null $objid One activity, or null for all.
      * @return array<string, array{calls: int, credits: int}>
      */
     public function daily(int $since, ?int $objid = null): array {
@@ -80,6 +82,9 @@ final class usage_meter
 
     /**
      * Distinct users with charged calls since a point in time.
+     *
+     * @param int $since The start of the period (Unix time).
+     * @param int|null $objid One activity, or null for all.
      */
     public function active_users(int $since, ?int $objid = null): int {
         [$where, $params] = self::where($since, $objid, 'credits > 0 AND userid > 0');
@@ -92,6 +97,9 @@ final class usage_meter
     /**
      * Requests and credits per user since a point in time, busiest first.
      *
+     * @param int $since The start of the period (Unix time).
+     * @param int|null $objid One activity, or null for all.
+     * @param int $limit The most users to return.
      * @return array<int, array{usrid: int, calls: int, credits: int, last: int}>
      */
     public function per_user(int $since, ?int $objid = null, int $limit = 10): array {
@@ -118,6 +126,8 @@ final class usage_meter
     /**
      * Credits and calls per operation since a point in time.
      *
+     * @param int $since The start of the period (Unix time).
+     * @param int|null $objid One activity, or null for all.
      * @return array<string, array{calls: int, credits: int}>
      */
     public function summary(int $since, ?int $objid = null): array {
@@ -136,6 +146,9 @@ final class usage_meter
 
     /**
      * Remove a user's ledger rows (the conversation was erased).
+     *
+     * @param int $objid The Tarsus object.
+     * @param int $userid The user.
      */
     public function forget_user(int $objid, int $userid): void {
         platform::db()->delete_records(self::TABLE, ['tarsuscoachid' => $objid, 'userid' => $userid]);
@@ -145,6 +158,9 @@ final class usage_meter
      * The WHERE clause and its parameters: since a point in time, for one
      * activity or all, plus a fixed condition.
      *
+     * @param int $since The start of the period (Unix time).
+     * @param int|null $objid One activity, or null for all.
+     * @param string $extra A fixed condition to add.
      * @return array{0: string, 1: array}
      */
     private static function where(int $since, ?int $objid, string $extra): array {

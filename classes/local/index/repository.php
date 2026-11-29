@@ -48,6 +48,12 @@ class repository
 
     /**
      * Ensure a row exists, creating it as notindexed (idempotent).
+     *
+     * @param string $resourceid The resource id.
+     * @param int $containerref The container: a course (or group) id.
+     * @param string $assetid The brain-side asset id of the container.
+     * @param string $srctype The module of the source (resource, page, url, ...).
+     * @param int $srcref The source's id in its module.
      */
     public function ensure(string $resourceid, int $containerref, string $assetid, string $srctype, int $srcref): \stdClass {
         $existing = $this->get($resourceid);
@@ -76,6 +82,9 @@ class repository
 
     /**
      * Move a row to a new status, validating the transition.
+     *
+     * @param string $resourceid The resource id.
+     * @param string $newstatus One of the status constants.
      */
     public function set_status(string $resourceid, string $newstatus): void {
         $row = $this->require_row($resourceid);
@@ -89,6 +98,10 @@ class repository
 
     /**
      * Mark a resource as live in the brain, storing its bit ref and hash.
+     *
+     * @param string $resourceid The resource id.
+     * @param string $bitref The brain's reference of the bit.
+     * @param string $contenthash The hash of what was sent.
      */
     public function mark_indexed(string $resourceid, string $bitref, string $contenthash): void {
         $row = $this->require_row($resourceid);
@@ -108,6 +121,9 @@ class repository
      * Record a successful upload: await confirmation, remembering the hash
      * of what was actually sent (a later confirmation must not recompute it
      * from current ILIAS state - the source may have changed meanwhile).
+     *
+     * @param string $resourceid The resource id.
+     * @param string $contenthash The hash of what was sent.
      */
     public function mark_uploaded(string $resourceid, string $contenthash): void {
         $row = $this->require_row($resourceid);
@@ -124,6 +140,8 @@ class repository
 
     /**
      * Record a failed attempt: schedule the next retry, or fail to error.
+     *
+     * @param string $resourceid The resource id.
      */
     public function record_failure(string $resourceid): \stdClass {
         $row = $this->require_row($resourceid);
@@ -157,6 +175,9 @@ class repository
     /**
      * Keep a row's location in step with its material (the container is
      * part of the id, the source ref is not when an object is moved).
+     *
+     * @param string $resourceid The resource id.
+     * @param int $srcref The source's id in its module.
      */
     public function touch_location(string $resourceid, int $srcref): void {
         platform::db()->set_field(self::TABLE, 'sourceid', $srcref, ['resourceid' => $resourceid]);
@@ -259,7 +280,7 @@ class repository
      * row is left alone.
      *
      * @param string $resourceid The resource id.
-     * @param array<string, array{0: string, 1: mixed}> $values New values by field name, as [type, value] pairs.
+     * @param array $values New values by field name, as [type, value] pairs.
      */
     private function write(string $resourceid, array $values): void {
         $id = platform::db()->get_field(self::TABLE, 'id', ['resourceid' => $resourceid]);
@@ -293,7 +314,7 @@ class repository
      * Turn a database record into a row with typed values and the field
      * names the index code uses (containerref, srctype, srcref).
      *
-     * @param array<string, mixed> $row The database record.
+     * @param array $row The database record.
      * @return \stdClass
      */
     private static function map(array $row): \stdClass {

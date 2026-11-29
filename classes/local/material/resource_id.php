@@ -94,6 +94,8 @@ final class resource_id
     /**
      * The brain-side asset id of a container: every bit is filed under its
      * course (or group), so removing a course costs one call.
+     *
+     * @param int $containerref The container: a course (or group) id.
      */
     public static function asset_id(int $containerref): string {
         return config::site_token() . self::SEP . $containerref;
@@ -101,6 +103,8 @@ final class resource_id
 
     /**
      * Whether an id belongs to this installation.
+     *
+     * @param string $resourceid The resource id.
      */
     public static function is_local(string $resourceid): bool {
         $parts = self::parse($resourceid);

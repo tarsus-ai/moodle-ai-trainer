@@ -81,12 +81,11 @@ class reconciler
     /**
      * Reconcile one container.
      *
-     * @param int  $uploadbudget How many changed bits to re-send right away.
-     * @param bool $deliver      Whether to call the brain now; when false only
-     *                           the local map is updated and the deliveries
-     *                           wait for the next sweep.
-     * @param \mod_tarsuscoach\local\material\material[]|null $materials The container's
-     *                           current material, when the caller has it.
+     * @param int $containerref The container: a course (or group) id.
+     * @param int $uploadbudget How many changed bits to re-send right away.
+     * @param bool $deliver Whether to call the brain now; when false only the local map is updated and the deliveries wait for
+     *     the next sweep.
+     * @param \mod_tarsuscoach\local\material\material[]|null $materials The container's current material, when the caller has it.
      * @return array{withdrawn: int, changed: int, uploaded: int, failed: int, gone: bool}
      */
     public function reconcile_container(
@@ -208,6 +207,7 @@ class reconciler
     /**
      * Reconcile every container with index rows (cron).
      *
+     * @param int $uploadbudget The most uploads to start in this run.
      * @return array{containers: int, withdrawn: int, changed: int, uploaded: int, failed: int, confirmed: int}
      */
     public function reconcile_all(int $uploadbudget): array {
@@ -238,6 +238,7 @@ class reconciler
     /**
      * Retry outstanding deletions, at most once per request unless forced.
      *
+     * @param bool $force Whether to sweep even if this request did already.
      * @return int How many rows were cleared.
      */
     public function sweep(bool $force = false): int {
@@ -283,7 +284,8 @@ class reconciler
     /**
      * Untrack a whole container and forget its rows.
      *
-     * @param array<string, \stdClass> $rows
+     * @param int $containerref The container: a course (or group) id.
+     * @param \stdClass[] $rows Its index rows.
      */
     private function withdraw_container(int $containerref, array $rows): bool {
         foreach ($rows as $resourceid => $row) {
@@ -303,6 +305,8 @@ class reconciler
 
     /**
      * Run an outbound call, never letting its failure escape.
+     *
+     * @param callable $call The outbound call.
      */
     private function deliver(callable $call): bool {
         try {

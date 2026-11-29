@@ -138,6 +138,8 @@ final class didactics
 
     /**
      * The language key of a question type's label.
+     *
+     * @param string $type The question type.
      */
     public static function type_label_key(string $type): string {
         switch ($type) {
@@ -185,7 +187,7 @@ final class didactics
      * The taxonomy levels for storage: the valid ones, each once, sorted and
      * separated by commas.
      *
-     * @param array<int|string, mixed> $levels The enabled levels.
+     * @param array $levels The enabled levels.
      * @return string
      */
     public static function encode_taxonomy_levels(array $levels): string {
@@ -213,7 +215,7 @@ final class didactics
      * The question types per grade for storage, as a JSON object. Unknown
      * grades and types are left out, and so are grades without a type.
      *
-     * @param array<int|string, mixed> $map Grade => question widget types.
+     * @param array $map Grade => question widget types.
      * @return string
      */
     public static function encode_question_types(array $map): string {
@@ -231,6 +233,7 @@ final class didactics
      * Decode the stored map; a grade that ends up empty takes its default,
      * so the result is always complete and sendable.
      *
+     * @param string|null $encoded The map as stored; null when none is stored.
      * @return array<int, string[]>
      */
     public static function decode_question_types(?string $encoded): array {
@@ -257,6 +260,8 @@ final class didactics
 
     /**
      * Format a pace for display: x0.25, x1, ...
+     *
+     * @param float $tempo The pace, 1 being the normal speed.
      */
     public static function tempo_label(float $tempo): string {
         return 'x' . rtrim(rtrim(number_format($tempo, 2, '.', ''), '0'), '.');

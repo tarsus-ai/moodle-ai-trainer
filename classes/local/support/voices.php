@@ -95,7 +95,7 @@ final class voices
      * Menu options for a catalogue: each voice's alias with its language
      * and gender, named in the user's language.
      *
-     * @param array<int, array{alias: string, country: string, gender: string}> $catalogue The voices.
+     * @param array $catalogue The voices.
      * @return array<string, string> alias => "Alias (language, gender)".
      */
     private static function options_of(array $catalogue): array {
@@ -115,6 +115,8 @@ final class voices
 
     /**
      * The voice to read to a learner with.
+     *
+     * @param string $language The learner's language (two letters).
      */
     public static function choose(string $language): string {
         $fixed = trim((string) config::get('voice', ''));

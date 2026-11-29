@@ -150,6 +150,7 @@ final class plan
     /**
      * The features a package includes.
      *
+     * @param string|null $plan The package, or null for the current one.
      * @return string[]
      */
     public static function features(?string $plan = null): array {
@@ -159,6 +160,9 @@ final class plan
     /**
      * Whether a package includes a feature. Unknown features are never
      * included: a typo cannot open a door.
+     *
+     * @param string $feature One of the FEATURE_ constants.
+     * @param string|null $plan The package, or null for the current one.
      */
     public static function allows(string $feature, ?string $plan = null): bool {
         return in_array($feature, self::features($plan), true);
@@ -167,6 +171,7 @@ final class plan
     /**
      * The modes a package includes, in switcher order.
      *
+     * @param string|null $plan The package, or null for the current one.
      * @return string[]
      */
     public static function modes(?string $plan = null): array {
@@ -191,6 +196,8 @@ final class plan
     /**
      * The audio explainer of learning units: Build Knowledge and Pay as
      * you grow.
+     *
+     * @param string|null $plan The package, or null for the current one.
      */
     public static function allows_audio(?string $plan = null): bool {
         return self::allows(self::FEATURE_AUDIO_EXPLAINER, $plan);
@@ -198,6 +205,8 @@ final class plan
 
     /**
      * Spoken questions and answers: Build Knowledge and Pay as you grow.
+     *
+     * @param string|null $plan The package, or null for the current one.
      */
     public static function allows_voice_input(?string $plan = null): bool {
         return self::allows(self::FEATURE_VOICE_INPUT, $plan);
@@ -206,6 +215,8 @@ final class plan
     /**
      * AI-driven interaction (interactive HTML answers and units): Build
      * Knowledge and Pay as you grow.
+     *
+     * @param string|null $plan The package, or null for the current one.
      */
     public static function allows_ai_driven(?string $plan = null): bool {
         return self::allows(self::FEATURE_AI_DRIVEN, $plan);
@@ -214,6 +225,8 @@ final class plan
     /**
      * The interaction type that may actually be sent for a wanted one: the
      * package decides, not the object's setting.
+     *
+     * @param string $wanted The interaction type the activity asks for.
      */
     public static function interaction_type(string $wanted): string {
         return ($wanted === self::INTERACTION_AI && self::allows_ai_driven()) ? self::INTERACTION_AI : self::INTERACTION_TRAINER;
@@ -270,6 +283,8 @@ final class plan
 
     /**
      * Money formatted for the interface language.
+     *
+     * @param float $amount The amount in the plan's currency.
      */
     public static function money(float $amount): string {
         $decimal = platform::user_language() === 'de' ? ',' : '.';

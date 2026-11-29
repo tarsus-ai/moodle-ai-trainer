@@ -39,6 +39,8 @@ class state_store
 
     /**
      * Fetch a guardrail row, creating it with defaults if absent.
+     *
+     * @param string $name The guardrail's name.
      */
     public function get(string $name): \stdClass {
         $row = platform::db()->get_record(self::TABLE, ['name' => $name]);
@@ -64,7 +66,8 @@ class state_store
      * Read, mutate and persist a guardrail row under a lock. The callback
      * mutates the row in place; if it throws, nothing is written.
      *
-     * @param callable(\stdClass): void $mutator
+     * @param string $name The guardrail's name.
+     * @param callable $mutator Changes the row in place; if it throws, nothing is written.
      */
     public function mutate(string $name, callable $mutator): \stdClass {
         $lock = null;
@@ -91,6 +94,9 @@ class state_store
 
     /**
      * Store a guardrail row (insert or update by name).
+     *
+     * @param string $name The guardrail's name.
+     * @param \stdClass $row The row to store.
      */
     private function write(string $name, \stdClass $row): void {
         $db = platform::db();

@@ -43,6 +43,9 @@ final class config
 
     /**
      * Read a setting (Moodle caches the plugin's settings per request).
+     *
+     * @param string $key The setting's name.
+     * @param string|null $default What to return when it is not set.
      */
     public static function get(string $key, ?string $default = null): ?string {
         $value = get_config(self::PLUGIN, $key);
@@ -54,6 +57,9 @@ final class config
 
     /**
      * Read a setting straight from the database, skipping every cache.
+     *
+     * @param string $key The setting's name.
+     * @param string|null $default What to return when it is not set.
      */
     public static function fresh(string $key, ?string $default = null): ?string {
         $value = platform::db()->get_field('config_plugins', 'value', ['plugin' => self::PLUGIN, 'name' => $key]);
@@ -65,6 +71,9 @@ final class config
 
     /**
      * Store a setting; null removes it.
+     *
+     * @param string $key The setting's name.
+     * @param string|null $value The value; null removes the setting.
      */
     public static function set(string $key, ?string $value): void {
         if ($value === null) {
@@ -246,6 +255,8 @@ final class config
     /**
      * Text as it may be stored. Moodle keeps full Unicode (utf8mb4 on MySQL
      * and MariaDB), so nothing needs stripping; kept for the shared code.
+     *
+     * @param string $value The text.
      */
     public static function bmp(string $value): string {
         return $value;

@@ -116,7 +116,7 @@ class http_client implements client_interface
      * Send one resource to the brain. The brain ingests asynchronously and
      * only confirms receipt, so the status is always pending confirmation.
      *
-     * @param array<string, mixed> $resource Resource payload (type, resource_id, context_id, title, text|url|file).
+     * @param array $resource Resource payload (type, resource_id, context_id, title, text|url|file).
      * @return array<string, mixed> 'status' pending confirmation and an empty 'bitref'.
      */
     public function track_resource(array $resource): array {
@@ -147,7 +147,7 @@ class http_client implements client_interface
      * Read one page of the interleaved activity feed back from the brain,
      * the page counted from the newest end.
      *
-     * @param array<string, mixed> $params contextid, userid, offset, pagesize, resourceids, taxonomylevels.
+     * @param array $params contextid, userid, offset, pagesize, resourceids, taxonomylevels.
      * @return array{items: array, rawcount: int, progress: array} Feed items, raw widget count and progress figures.
      */
     public function retrieve_feed(array $params): array {
@@ -207,7 +207,7 @@ class http_client implements client_interface
      * not base64 is dropped, and a type that is not audio/* becomes
      * audio/wav.
      *
-     * @param array<string, mixed> $params Conversation parameters plus 'stackid' and optional 'voice'.
+     * @param array $params Conversation parameters plus 'stackid' and optional 'voice'.
      * @return array{audio: string, mimetype: string, voice: string, text: string} Base64 audio, its type, voice and text.
      */
     public function generate_stack_audio(array $params): array {
@@ -448,7 +448,8 @@ class http_client implements client_interface
     /**
      * The fields every t0 generation call shares.
      *
-     * @param array<string, mixed> $params
+     * @param array $params The conversation parameters.
+     * @param string $state The state: ask, discuss, practice or learn.
      * @return array<string, string>
      */
     private function generation_fields(array $params, string $state): array {
@@ -494,7 +495,7 @@ class http_client implements client_interface
     /**
      * The thinking level to send: one of 1-4, Tarsus's default otherwise.
      *
-     * @param array<string, mixed> $params
+     * @param array $params The conversation parameters.
      */
     public static function thinking_level(array $params): int {
         $level = (int) ($params['thinkinglevel'] ?? self::THINKING_LEVEL_DEFAULT);
@@ -505,7 +506,7 @@ class http_client implements client_interface
      * The interaction type to send: 'ai-driven' when asked for,
      * 'trainer-driven' otherwise.
      *
-     * @param array<string, mixed> $params Conversation parameters with optional 'interactiontype'.
+     * @param array $params Conversation parameters with optional 'interactiontype'.
      * @return string The interaction type.
      */
     private static function interaction_type(array $params): string {
@@ -520,7 +521,7 @@ class http_client implements client_interface
      * page - their data.code is something else (a diagram's source, an
      * image id).
      *
-     * @param array<string, mixed> $bit
+     * @param array $bit The widget's bit.
      */
     private static function page_of(array $bit): string {
         $type = (string) ($bit['type'] ?? '');
@@ -539,7 +540,7 @@ class http_client implements client_interface
      * One saved widget as an item for the browser, read by its type; null
      * for what the feed does not show.
      *
-     * @param array<string, mixed> $widget
+     * @param array $widget The saved widget.
      * @return array<string, mixed>|null
      */
     private static function feed_item(array $widget): ?array {
@@ -572,9 +573,10 @@ class http_client implements client_interface
      * a live interaction). The question is the learner's text - for a
      * spoken question the text Tarsus made of the recording.
      *
-     * @param array<string, mixed> $widget
-     * @param array<string, mixed> $bit
-     * @param array<string, mixed> $data
+     * @param array $widget The saved widget.
+     * @param array $bit Its first bit.
+     * @param array $data The bit's data.
+     * @param string $page The interactive page of the answer; '' for none.
      * @return array<string, mixed>
      */
     private static function exchange_item(array $widget, array $bit, array $data, string $page): array {
@@ -596,7 +598,7 @@ class http_client implements client_interface
      * text, such as the welcome on a conversation's first call, come back
      * as messages.
      *
-     * @param array<string, mixed> $params Conversation parameters incl. 'query' or 'audiofile', 'replytostack', 'replytowidget'.
+     * @param array $params Conversation parameters incl. 'query' or 'audiofile', 'replytostack', 'replytowidget'.
      * @return array{answer: string, html: string, question: string, widgetid: string, sources: bool,
      *     messages: array<int, array{title: string, text: string}>, progress: array<string, float>}
      *     The answer with its question and widget id, the messages and the progress figures.
@@ -689,7 +691,7 @@ class http_client implements client_interface
      * The widget is not saved by Tarsus; what the coach answers during the
      * call is, and shows in the feed afterwards.
      *
-     * @param array<string, mixed> $params
+     * @param array $params The conversation parameters.
      * @return array{page: string, progress: array<string, float>}
      */
     public function start_discuss(array $params): array {
@@ -736,7 +738,7 @@ class http_client implements client_interface
      * The bits an answer was made from (its sources), in the order they
      * stand in their material. Tarsus returns at most 32.
      *
-     * @param array<string, mixed> $params contextid, userid, state, widgetid
+     * @param array $params contextid, userid, state, widgetid
      * @return array<int, array<string, mixed>>
      */
     public function get_references(array $params): array {
@@ -764,7 +766,7 @@ class http_client implements client_interface
      * content that type carries (text; a table's rows, the first being the
      * header; a picture; the transcript of audio and video).
      *
-     * @param array<string, mixed> $bit
+     * @param array $bit The source bit.
      * @return array<string, mixed>
      */
     private static function reference_item(array $bit): array {
@@ -820,6 +822,7 @@ class http_client implements client_interface
     /**
      * Every learner's figures in one context, as Tarsus last stored them.
      *
+     * @param string $contextid The brain-side conversation context.
      * @param string[] $userids Pseudonymised user ids.
      * @return array<string, array<string, float>> User id => figures.
      */
@@ -853,6 +856,10 @@ class http_client implements client_interface
      * How a learner's experience points and learning units grew: points
      * {x: Unix seconds, y: percent}, oldest first.
      *
+     * @param string $contextid The brain-side conversation context.
+     * @param string $userid The learner's pseudonym.
+     * @param int $start The start of the period (Unix time).
+     * @param int $end The end of the period (Unix time).
      * @return array{xp: array<int, array{x: int, y: float}>, units: array<int, array{x: int, y: float}>}
      */
     public function get_user_analytics(string $contextid, string $userid, int $start, int $end): array {
@@ -882,7 +889,7 @@ class http_client implements client_interface
      * their correctness information. No widgets come back when the brain
      * cannot build a question of the requested types from the material.
      *
-     * @param array<string, mixed> $params Conversation parameters plus 'taxonomylevels', 'questiontypes', optional 'industry'.
+     * @param array $params Conversation parameters plus 'taxonomylevels', 'questiontypes', optional 'industry'.
      * @return array{widgets: array, progress: array} The question widgets and the progress figures.
      */
     public function generate_practice_widget(array $params): array {
@@ -961,8 +968,8 @@ class http_client implements client_interface
      * Tarsus sent a widget again (HTTP 409); that widget carries no
      * figures.
      *
-     * @param array<string, mixed> $params Conversation parameters plus 'learningmethod', 'gif',
-     *     'taxonomylevels', 'questiontypes' and optional 'industry'.
+     * @param array $params Conversation parameters plus 'learningmethod', 'gif', 'taxonomylevels', 'questiontypes' and optional
+     *     'industry'.
      * @return array{items: array, progress: array, replay: bool} Learn items, progress figures and the replay flag.
      */
     public function generate_learn_widget(array $params): array {
@@ -1031,8 +1038,9 @@ class http_client implements client_interface
      * stack - as a 'practice' item, answered ones carrying their verdict
      * from data.evaluation, unanswered ones with correctness stripped.
      *
-     * @param array<string, mixed> $widget
-     * @param array<string, mixed> $data
+     * @param array $widget The stored question widget.
+     * @param string $type Its widget type.
+     * @param array $data Its data.
      * @return array<string, mixed>
      */
     private static function question_item(array $widget, string $type, array $data): array {
@@ -1075,7 +1083,7 @@ class http_client implements client_interface
      * Read one learn-mode widget: the learning objectives, a stack, the
      * motivation between two objectives or the farewell.
      *
-     * @param array<string, mixed> $widget
+     * @param array $widget The learn-mode widget.
      * @return array<string, mixed>|null
      */
     private static function learn_item(array $widget): ?array {
@@ -1159,7 +1167,7 @@ class http_client implements client_interface
      * AI-made page, or a card with text, picture (a diagram, a picture
      * from the material, a GIF) and narration.
      *
-     * @param array<string, mixed> $slide
+     * @param array $slide The card as Tarsus sent it.
      * @return array<string, mixed>|null
      */
     private static function slide_of(array $slide): ?array {
@@ -1222,7 +1230,7 @@ class http_client implements client_interface
      * no GIF was found) and its place in data.image.imagePosition: "top"
      * above the text, "left" or "right" beside it.
      *
-     * @param array<string, mixed> $data
+     * @param array $data The card's data.
      * @return array{0: string, 1: string}
      */
     private static function image_of(array $data): array {
@@ -1240,9 +1248,10 @@ class http_client implements client_interface
     /**
      * A standalone interactive page as a one-slide stack.
      *
-     * @param array<string, mixed> $widget
-     * @param array<string, mixed> $bit
-     * @param array<string, mixed> $data
+     * @param array $widget The saved widget.
+     * @param array $bit Its first bit.
+     * @param array $data The bit's data.
+     * @param string $page The interactive page.
      * @return array<string, mixed>
      */
     private static function page_stack(array $widget, array $bit, array $data, string $page): array {
@@ -1268,8 +1277,8 @@ class http_client implements client_interface
      * Have the brain mark a learner's answer to a question widget; an
      * unsupported widget type is refused with an \InvalidArgumentException.
      *
-     * @param array<string, mixed> $params Conversation parameters plus 'widgettype', 'widgetid', 'state' and the
-     *     answer: 'useranswer', 'useranswers' per variable, or 'usertable' with its 'columns'.
+     * @param array $params Conversation parameters plus 'widgettype', 'widgetid', 'state' and the answer: 'useranswer',
+     *     'useranswers' per variable, or 'usertable' with its 'columns'.
      * @return array<string, mixed> The verdict (correct, score, feedback), the model answers and the progress figures.
      */
     public function evaluate_practice_answer(array $params): array {
@@ -1394,7 +1403,7 @@ class http_client implements client_interface
      * amount; an accounting task: its own columns); the hidden
      * clarification of the model rows is not a column.
      *
-     * @param array<int|string, mixed> $rows
+     * @param array $rows The rows of the task table.
      * @return string[]
      */
     private static function table_columns(array $rows): array {
@@ -1413,8 +1422,8 @@ class http_client implements client_interface
      * The question table of a task: rows of cells under the columns, a
      * '?' cell being one the learner fills in.
      *
-     * @param array<string, mixed> $data
-     * @param string[] $columns
+     * @param array $data The question's data.
+     * @param string[] $columns The column names.
      * @return array<int, array<int, array{value: string, ask: bool}>>
      */
     private static function question_table(array $data, array $columns): array {
@@ -1452,8 +1461,8 @@ class http_client implements client_interface
      * per table row, 1 for a right cell, -1 for a wrong one, 0 for a given
      * one.
      *
-     * @param array<string, mixed> $data
-     * @param string[] $columns
+     * @param array $data The evaluation's data.
+     * @param string[] $columns The column names.
      * @return array<int, array<int, array{value: string, verdict: int}>>
      */
     private static function table_verdicts(array $data, array $columns): array {
@@ -1474,7 +1483,7 @@ class http_client implements client_interface
     /**
      * The model answers of a rule-of-three question with their verdicts.
      *
-     * @param array<string, mixed> $data
+     * @param array $data The evaluation's data.
      * @return array<int, array{variable: string, answer: string, iscorrect: bool, clarification: string}>
      */
     private static function variable_verdicts(array $data): array {
@@ -1496,7 +1505,7 @@ class http_client implements client_interface
     /**
      * The variable names a rule-of-three question asks for, in order.
      *
-     * @param array<string, mixed> $data
+     * @param array $data The question's data.
      * @return string[]
      */
     private static function variables_of(array $data): array {
@@ -1542,7 +1551,7 @@ class http_client implements client_interface
     /**
      * The operator taxonomy to send: 'standard' or 'ihk'.
      *
-     * @param array<string, mixed> $params
+     * @param array $params The conversation parameters.
      */
     private static function operators(array $params): string {
         $value = strtolower(trim((string) ($params['operators'] ?? '')));
@@ -1552,7 +1561,7 @@ class http_client implements client_interface
     /**
      * The learning pace to send, within the brain's 0.1-2 range.
      *
-     * @param array<string, mixed> $params
+     * @param array $params The conversation parameters.
      */
     private static function learn_tempo(array $params): string {
         $value = $params['learntempo'] ?? null;
@@ -1566,7 +1575,7 @@ class http_client implements client_interface
     /**
      * Encode the question types map with string grade keys, as the API expects.
      *
-     * @param array<int|string, mixed> $map
+     * @param array $map The question types per grade.
      */
     private static function encode_question_types(array $map): string {
         $encoded = [];
@@ -1590,6 +1599,8 @@ class http_client implements client_interface
 
     /**
      * Compare answers leniently: case and surrounding space do not matter.
+     *
+     * @param string $answer The answer.
      */
     private static function normalise_answer(string $answer): string {
         return mb_strtolower(trim($answer), 'UTF-8');
@@ -1618,8 +1629,8 @@ class http_client implements client_interface
      * carries them inside the widget data, evaluation at the activity
      * level; the widget data wins where both are present.
      *
-     * @param array<string, mixed> $activity
-     * @param array<string, mixed> $widgetdata
+     * @param array $activity The activity part of the response.
+     * @param array $widgetdata The widget data of the response.
      * @return array<string, float>
      */
     private static function extract_progress(array $activity, array $widgetdata): array {
@@ -1648,7 +1659,7 @@ class http_client implements client_interface
      * means the resource is simply not in the brain. An unrecognised value
      * is treated as "still working", never as success.
      *
-     * @param array<string, mixed> $entry
+     * @param array $entry The brain's status entry for one resource.
      */
     private function map_status(array $entry): string {
         switch (strtolower(self::str($entry['status'] ?? ''))) {
@@ -1664,7 +1675,7 @@ class http_client implements client_interface
     /**
      * Pick the endpoint and form fields for one material payload.
      *
-     * @param array<string, mixed> $resource
+     * @param array $resource The material payload.
      * @return array{0: string, 1: array<string, mixed>, 2: ?string} Path, form fields, temp file to clean up.
      */
     private function build_track_request(array $resource): array {
@@ -1696,8 +1707,10 @@ class http_client implements client_interface
      * Build the multipart request for a document or media bit, copying the
      * file out of Moodle's file storage into a temporary file.
      *
-     * @param array<string, mixed> $resource
-     * @param array<string, mixed> $common
+     * @param array $resource The material payload.
+     * @param array $common The fields every track call carries.
+     * @param string $title The material's title.
+     * @param string $type The bit type: document, audio or video.
      * @return array{0: string, 1: array<string, mixed>, 2: string}
      */
     private function build_file_track_request(array $resource, array $common, string $title, string $type): array {
@@ -1726,6 +1739,7 @@ class http_client implements client_interface
     /**
      * Copy a file of Moodle's file storage (by file id) into a temporary file.
      *
+     * @param string $rid The file's id in Moodle's file storage.
      * @return string|null The temporary path, or null when the file is gone.
      */
     public static function copy_to_temp(string $rid): ?string {
@@ -1778,7 +1792,11 @@ class http_client implements client_interface
      * is set via CURLOPT_CUSTOMREQUEST while the fields travel in the body,
      * exactly as "curl --request GET --form" does.
      *
-     * @param array<string, mixed> $params
+     * @param string $method The HTTP method.
+     * @param string $path The API path.
+     * @param array $params The form fields.
+     * @param bool $uploading Whether a file goes with the call.
+     * @param int|null $timeout Seconds to wait; null for the default.
      * @return array<string, mixed>
      */
     private function send(string $method, string $path, array $params, bool $uploading = false, ?int $timeout = null): array {
@@ -1856,7 +1874,7 @@ class http_client implements client_interface
      * api_key and brain_id; an existing Tarsus customer sends api_key and
      * license_key, and no brain_id - the license key stands for the brain.
      *
-     * @param array<string, mixed> $params
+     * @param array $params The caller's fields.
      * @return array<string, mixed>
      */
     protected function request_fields(array $params): array {

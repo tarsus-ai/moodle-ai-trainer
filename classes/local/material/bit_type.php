@@ -40,6 +40,8 @@ final class bit_type
 
     /**
      * Classify a file by its MIME type.
+     *
+     * @param string $mimetype The file's MIME type.
      */
     public static function for_mime(string $mimetype): string {
         $mimetype = strtolower($mimetype);

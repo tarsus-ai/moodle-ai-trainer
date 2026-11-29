@@ -92,6 +92,9 @@ final class shaper
 
     /**
      * Localise a choice value: true/false widgets answer with booleans.
+     *
+     * @param string $value The choice as Tarsus sent it.
+     * @param string $widgettype The question widget's type.
      */
     public static function choice(string $value, string $widgettype): string {
         if ($widgettype === 'trueFalseQuestionWidget') {
@@ -119,7 +122,7 @@ final class shaper
      * The answers of a rule of three, one per variable, each with its
      * verdict and clarification. Entries that are not arrays are skipped.
      *
-     * @param array<int, mixed> $answers The answers as the brain sends them.
+     * @param array $answers The answers as the brain sends them.
      * @return array<int, array{variable: string, answer: string, iscorrect: bool, clarification: string}>
      */
     public static function answers(array $answers): array {
@@ -142,7 +145,7 @@ final class shaper
      * The question table of a task: rows of cells, a cell to fill in
      * marked 'ask'.
      *
-     * @param array<int, mixed> $rows
+     * @param array $rows The rows of the task table.
      * @return array<int, array<int, array{value: string, ask: bool}>>
      */
     public static function cells(array $rows): array {
@@ -165,7 +168,7 @@ final class shaper
     /**
      * Table rows as lists of cell values (the learner's filled-in table).
      *
-     * @param array<int, mixed> $rows
+     * @param array $rows The rows of the learner's table.
      * @return array<int, string[]>
      */
     public static function values(array $rows): array {
@@ -184,7 +187,7 @@ final class shaper
     /**
      * The model table with a verdict per cell: 1 right, -1 wrong, 0 given.
      *
-     * @param array<int, mixed> $rows
+     * @param array $rows The rows of the model table.
      * @return array<int, array<int, array{value: string, verdict: int}>>
      */
     public static function verdicts(array $rows): array {
@@ -209,7 +212,7 @@ final class shaper
      * The choices of a question, each with its label (true and false
      * localised).
      *
-     * @param array<int, mixed> $choices The choices as the brain sends them.
+     * @param array $choices The choices as the brain sends them.
      * @param string $type The question widget type.
      * @return array<int, array{value: string, label: string}>
      */
@@ -224,7 +227,7 @@ final class shaper
     /**
      * A freshly generated question widget (no verdict).
      *
-     * @param array<string, mixed> $widget
+     * @param array $widget The widget as the client returned it.
      * @return array<string, mixed>
      */
     public static function widget(array $widget): array {
@@ -247,7 +250,7 @@ final class shaper
      * A stored question - from the feed or inside a learning stack - with
      * its verdict when answered.
      *
-     * @param array<string, mixed> $item
+     * @param array $item The stored question item.
      * @return array<string, mixed>
      */
     public static function practice_item(array $item): array {
@@ -268,7 +271,7 @@ final class shaper
     /**
      * A learn item: objectives, stack, motivation, completion or message.
      *
-     * @param array<string, mixed> $item
+     * @param array $item The learn item as the client returned it.
      * @return array<string, mixed>
      */
     public static function learn_item(array $item): array {
@@ -345,7 +348,7 @@ final class shaper
     /**
      * One feed item of any kind.
      *
-     * @param array<string, mixed> $item
+     * @param array $item The feed item as the client returned it.
      * @return array<string, mixed>|null
      */
     public static function feed_item(array $item): ?array {
@@ -381,7 +384,7 @@ final class shaper
     /**
      * The learner's progress figures as numbers; a missing figure is 0.
      *
-     * @param array<string, mixed> $progress The figures as the brain sends them.
+     * @param array $progress The figures as the brain sends them.
      * @return array<string, float>
      */
     public static function progress(array $progress): array {

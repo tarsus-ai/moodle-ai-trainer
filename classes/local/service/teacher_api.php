@@ -80,7 +80,7 @@ final class teacher_api
      *
      * @param string $status success, noscope or error.
      * @param string $error The message for the user; '' when there is none.
-     * @param array<string, mixed> $extra Further values of the result.
+     * @param array $extra Further values of the result.
      * @return array<string, mixed>
      */
     private static function result(string $status, string $error = '', array $extra = []): array {
@@ -91,7 +91,7 @@ final class teacher_api
      * Read from the brain through the guardrails; a failure comes back as
      * the message for the user.
      *
-     * @param callable(): array<string, mixed> $call The read, without arguments.
+     * @param callable $call The call to the brain; it returns the brain's answer.
      * @param string $context What is read, for the message and the log.
      * @return array<string, mixed>|string The response, or the message of the failure.
      */
@@ -212,6 +212,8 @@ final class teacher_api
      * One learner's history as Tarsus stored it, newest page first, for
      * reading only: nothing is generated, nothing is charged.
      *
+     * @param int $userid The learner.
+     * @param int $offset How many items to skip, newest first.
      * @return array<string, mixed>
      */
     public function history(int $userid, int $offset): array {
@@ -245,6 +247,7 @@ final class teacher_api
      * How one learner's experience points and learning units grew over the
      * last 30 days, in percent of all.
      *
+     * @param int $userid The learner.
      * @return array<string, mixed>
      */
     public function analytics(int $userid): array {
@@ -273,6 +276,8 @@ final class teacher_api
     /**
      * Whether a user belongs to this object's learners: a member of its
      * course or group, or someone with figures here.
+     *
+     * @param int $userid The user.
      */
     private function is_learner(int $userid): bool {
         if ($userid <= 0 || !platform::db()->record_exists('user', ['id' => $userid, 'deleted' => 0])) {

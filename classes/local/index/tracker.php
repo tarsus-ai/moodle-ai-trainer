@@ -77,6 +77,7 @@ class tracker
     /**
      * Route a row to the handler for its status.
      *
+     * @param \stdClass $row The index row.
      * @throws blocked_exception|transport_exception
      */
     public function process(\stdClass $row): void {
@@ -99,6 +100,8 @@ class tracker
      * replace the previous bits - the brain keeps both - so the upload is
      * always preceded by an untrack, which clears whatever the brain still
      * holds under this id. Untracking an unknown id is a no-op.
+     *
+     * @param \stdClass $row The index row.
      */
     private function process_upload(\stdClass $row): void {
         // Re-extract from current state so the upload carries what is there now.
@@ -134,6 +137,8 @@ class tracker
 
     /**
      * Ask the brain whether an upload has been ingested.
+     *
+     * @param \stdClass $row The index row.
      */
     private function process_confirmation(\stdClass $row): void {
         $result = $this->pipeline->execute(fn() => $this->client->get_resource_status($row->resourceid));
@@ -176,6 +181,7 @@ class tracker
     /**
      * Remove everything the brain holds for one container, in one call.
      *
+     * @param int $containerref The container: a course (or group) id.
      * @throws blocked_exception|transport_exception
      */
     public function untrack_container(int $containerref): void {

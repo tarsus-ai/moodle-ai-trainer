@@ -72,6 +72,8 @@ final class manager_api
 
     /**
      * Whether a resource id from the browser may be acted on here.
+     *
+     * @param string $resourceid The resource id sent by the browser.
      */
     private function allowed(string $resourceid): bool {
         $parts = resource_id::parse($resourceid);
@@ -104,6 +106,8 @@ final class manager_api
     /**
      * Apply one action to one resource, synchronously.
      *
+     * @param string $resourceid The resource id.
+     * @param string $action The action: index, reindex, retry or remove.
      * @return array<string, mixed> {ok, error?, row}
      */
     public function action(string $resourceid, string $action): array {
@@ -153,6 +157,8 @@ final class manager_api
     /**
      * Include or exclude a resource from this object's scope.
      *
+     * @param string $resourceid The resource id.
+     * @param bool $included Whether the activity may use it.
      * @return array<string, mixed>
      */
     public function set_included(string $resourceid, bool $included): array {

@@ -178,6 +178,8 @@ final class settings
 
     /**
      * A valid interaction type; trainer-driven for anything else.
+     *
+     * @param string $value The interaction type asked for.
      */
     public static function interaction(string $value): string {
         return in_array($value, plan::INTERACTIONS, true) ? $value : plan::INTERACTION_TRAINER;
@@ -193,6 +195,8 @@ final class settings
 
     /**
      * Whether a mode is switched on here and included in the plan.
+     *
+     * @param string $mode The mode: ask, test, build or live.
      */
     public function mode_active(string $mode): bool {
         return $this->mode_enabled($mode) && plan::allows_mode($mode);
@@ -210,6 +214,8 @@ final class settings
 
     /**
      * A copy of these settings for another object.
+     *
+     * @param int $objid The Tarsus object the copy belongs to.
      */
     public function copy_to(int $objid): self {
         $copy = clone $this;
@@ -256,6 +262,8 @@ final class settings
 
     /**
      * Whether the online flag of an object is set (cheap, for access checks).
+     *
+     * @param int $objid The Tarsus object.
      */
     public static function is_online(int $objid): bool {
         $cm = get_coursemodule_from_instance('tarsuscoach', $objid, 0, false, IGNORE_MISSING);

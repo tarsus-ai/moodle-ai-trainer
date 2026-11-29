@@ -124,6 +124,8 @@ class pipeline
     /**
      * Refuse a call that may cost credits once the month's limit is
      * reached - by what the brain says it charged, not by an estimate.
+     *
+     * @param bool $charged Whether the call may cost credits.
      */
     private function guard_budget(bool $charged): void {
         if ($charged && budget::exhausted(true)) {

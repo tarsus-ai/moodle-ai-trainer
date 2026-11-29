@@ -52,6 +52,8 @@ final class media
      * A picture for an <img>: a base64 data URI of a known image type, or
      * an https link. '' when the value is neither (an empty GIF field, for
      * instance, means Tarsus found no GIF).
+     *
+     * @param string $value What Tarsus sent: a data URI or a link.
      */
     public static function image(string $value): string {
         $value = trim($value);
@@ -84,6 +86,9 @@ final class media
      * A picture from raw base64 and its file extension, as image bits
      * carry them (data.content and data.extension). Tarsus stores SVG
      * pictures with the extension "svg" or "bin".
+     *
+     * @param string $content The picture as base64.
+     * @param string $extension Its file extension, such as png.
      */
     public static function image_from_base64(string $content, string $extension): string {
         $extension = strtolower(trim($extension, ". \t"));
@@ -101,6 +106,9 @@ final class media
      * A sound as a data URI for an <audio>. Tarsus does not always say
      * which format it sends, so the format is read from the first bytes;
      * the declared type is used only when those are not recognised.
+     *
+     * @param string $base64 The sound as base64.
+     * @param string $declared The format Tarsus declared; '' when it declared none.
      */
     public static function audio(string $base64, string $declared = ''): string {
         $payload = self::base64($base64);
@@ -157,6 +165,8 @@ final class media
 
     /**
      * Base64 without line breaks or spaces; '' when anything else is in it.
+     *
+     * @param string $value The text to check.
      */
     private static function base64(string $value): string {
         $value = str_replace(["\r", "\n", "\t", ' '], '', $value);

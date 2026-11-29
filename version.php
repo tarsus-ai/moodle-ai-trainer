@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_tarsuscoach';
-$plugin->version = 2026112800;
-$plugin->release = '2.0.1';
+$plugin->version = 2026112900;
+$plugin->release = '2.0.2';
 $plugin->requires = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_STABLE;

@@ -16,6 +16,7 @@
 
 namespace mod_tarsuscoach\local\output;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(markdown::class)]
 /**
  * Tarsus's markdown leaves the server escaped, for the coach script to
  * render.
@@ -26,7 +27,6 @@ namespace mod_tarsuscoach\local\output;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\output\markdown
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(markdown::class)]
 final class markdown_test extends \advanced_testcase {
     /**
      * Markup in the text is escaped; line breaks stay.

@@ -16,6 +16,7 @@
 
 namespace mod_tarsuscoach\local\client;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(http_client::class)]
 /**
  * The HTTP client of Tarsus, through Moodle's curl class (its answers
  * mocked; no request leaves the test).
@@ -26,7 +27,6 @@ namespace mod_tarsuscoach\local\client;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\client\http_client
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(http_client::class)]
 final class http_client_test extends \advanced_testcase {
     #[\Override]
     public static function setUpBeforeClass(): void {

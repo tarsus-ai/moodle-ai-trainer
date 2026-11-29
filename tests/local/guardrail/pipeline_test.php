@@ -19,6 +19,7 @@ namespace mod_tarsuscoach\local\guardrail;
 use mod_tarsuscoach\local\client\transport_exception;
 use mod_tarsuscoach\local\support\config;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(pipeline::class)]
 /**
  * The guardrails every call to Tarsus goes through: the kill switch, the
  * circuit breaker and the rate limit.
@@ -29,7 +30,6 @@ use mod_tarsuscoach\local\support\config;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\guardrail\pipeline
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(pipeline::class)]
 final class pipeline_test extends \advanced_testcase {
     /**
      * The reason a call was refused, or '' when it was made.

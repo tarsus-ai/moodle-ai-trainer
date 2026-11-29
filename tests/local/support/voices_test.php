@@ -16,6 +16,7 @@
 
 namespace mod_tarsuscoach\local\support;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(voices::class)]
 /**
  * The brain's voice list: asked for at most once a day, never while the
  * kill switch is on (demo mode answers instead of the brain).
@@ -26,7 +27,6 @@ namespace mod_tarsuscoach\local\support;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\support\voices
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(voices::class)]
 final class voices_test extends \advanced_testcase {
     /** @var array A stored list the brain would never send. */
     private const STORED = [['alias' => 'stored-voice', 'country' => 'de', 'gender' => 'female']];

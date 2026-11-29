@@ -222,7 +222,7 @@ class http_client implements client_interface
             'robot_description' => (string) ($params['robotdescription'] ?? ''),
             'user_id' => (string) ($params['userid'] ?? ''),
             'user_name' => (string) ($params['username'] ?? ''),
-            'user_language' => (string) ($params['userlanguage'] ?? 'de'),
+            'user_language' => (string) ($params['userlanguage'] ?? 'en'),
             'state' => 'learn',
             'voice' => (string) ($params['voice'] ?? 'Daniel'),
             'stack_id' => (string) ($params['stackid'] ?? ''),
@@ -468,7 +468,7 @@ class http_client implements client_interface
             'robot_description' => (string) ($params['robotdescription'] ?? ''),
             'user_id' => (string) ($params['userid'] ?? ''),
             'user_name' => (string) ($params['username'] ?? ''),
-            'user_language' => (string) ($params['userlanguage'] ?? 'de'),
+            'user_language' => (string) ($params['userlanguage'] ?? 'en'),
             'state' => $state,
             'default_robot' => 'true',
             'input_modality' => 'text',
@@ -1298,7 +1298,7 @@ class http_client implements client_interface
             'robot_description' => (string) ($params['robotdescription'] ?? ''),
             'user_id' => (string) ($params['userid'] ?? ''),
             'user_name' => (string) ($params['username'] ?? ''),
-            'user_language' => (string) ($params['userlanguage'] ?? 'de'),
+            'user_language' => (string) ($params['userlanguage'] ?? 'en'),
             // State 'learn' evaluates a learning unit's check question and
             // earns learning units; 'practice' earns experience points.
             'state' => (($params['state'] ?? '') === 'learn') ? 'learn' : 'practice',

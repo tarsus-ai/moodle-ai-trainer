@@ -1035,14 +1035,14 @@ Grünes Licht wird reflektiert."],
     }
 
     /**
-     * Whether to answer in German: the user's language is German or not
-     * given.
+     * Whether to answer in German: the user's language is German. Without
+     * a language the demo answers in English.
      *
      * @param array<string, mixed> $params Conversation parameters with optional 'userlanguage'.
      * @return bool True for German.
      */
     private static function de(array $params): bool {
-        return ($params['userlanguage'] ?? 'de') === 'de';
+        return ($params['userlanguage'] ?? 'en') === 'de';
     }
 
     /**

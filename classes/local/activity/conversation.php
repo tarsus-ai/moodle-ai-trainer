@@ -88,10 +88,11 @@ final class conversation
     }
 
     /**
-     * The user's interface language, reduced to what the brain supports.
+     * The user's interface language, reduced to what the brain supports:
+     * English for any language the brain does not know.
      */
     public static function language(): string {
         $language = platform::user_language();
-        return in_array($language, self::LANGUAGES, true) ? $language : 'de';
+        return in_array($language, self::LANGUAGES, true) ? $language : 'en';
     }
 }

@@ -16,9 +16,11 @@
 
 namespace mod_tarsuscoach\local\client;
 
+use mod_tarsuscoach\local\guardrail\blocked_exception;
 use mod_tarsuscoach\local\index\status;
 use mod_tarsuscoach\local\material\bit_type;
 use mod_tarsuscoach\local\output\media;
+use mod_tarsuscoach\local\support\budget;
 use mod_tarsuscoach\local\support\platform;
 
 /**
@@ -35,12 +37,16 @@ use mod_tarsuscoach\local\support\platform;
  *
  * What a call costs is not estimated here: Tarsus records it in the
  * brain's usage, which is the only figure the plugin shows and limits by.
+ * A call that costs AI credits also carries the month's limit, so Tarsus
+ * enforces it as well (see CREDIT_PATHS).
  *
  * Widgets are read by their type, as Tarsus sends them; a page is taken
  * from data.code of a genericWebWidget or genericLiveWidget and nowhere
  * else. All transport and protocol failures surface as transport_exception
  * so the guardrails pipeline stays in control; HTTP 409 (a widget sent
- * again in Build knowledge) surfaces as replay_exception.
+ * again in Build knowledge) surfaces as replay_exception, and HTTP 402 (the
+ * month's AI-credit limit reached at Tarsus) as the budget refusal of the
+ * guardrails.
  *
  * @package    mod_tarsuscoach
  * @copyright  2026 Tarsus GmbH
@@ -84,6 +90,20 @@ class http_client implements client_interface
      * directly.
      */
     public const LICENSE_FIELD = 'license_key';
+
+    /**
+     * The calls that cost AI credits. They carry the month's limit
+     * (max_ai_credits, counted from the first of the month like the brain
+     * figure), so Tarsus refuses them once the brain's credits reach it -
+     * also between the plugin's own checks of the figure.
+     */
+    public const CREDIT_PATHS = [
+        '/api/t0/activity/generate/next/widgets',
+        '/api/t0/activity/generate/audio/explainer/stack',
+        '/api/t0/activity/evaluate/open-question/widget',
+        '/api/t0/activity/evaluate/cross-multiplication-question/widget',
+        '/api/t0/activity/evaluate/trade-costing-question/widget',
+    ];
 
     /** @var string Base URL of the Tarsus service. */
     protected string $baseurl;
@@ -1808,7 +1828,7 @@ class http_client implements client_interface
             throw new configuration_exception('err_notconfigured');
         }
 
-        $params = $this->request_fields($params);
+        $params = $this->limit_fields($path, $this->request_fields($params));
 
         $url = (strncmp($path, '/', 1) === 0)
             ? $baseurl . $path
@@ -1850,6 +1870,16 @@ class http_client implements client_interface
             }
         }
 
+        if ($httpcode === 402) {
+            // Tarsus refuses the call: the brain's AI credits this month reached
+            // the limit it carried. The same refusal as the plugin's own budget
+            // gate, with the same message.
+            $decoded = json_decode((string) $response, true);
+            if (is_array($decoded) && is_array($decoded['aiCreditLimit'] ?? null)) {
+                throw new blocked_exception('budget');
+            }
+        }
+
         if ($httpcode < 200 || $httpcode >= 300) {
             // The brain explains some refusals in the body; keep its start
             // (never the request, which carries the API key).
@@ -1885,6 +1915,30 @@ class http_client implements client_interface
         } else if (isset($params['brain_id']) && (string) $params['brain_id'] === '') {
             unset($params['brain_id']);
         }
+        return $params;
+    }
+
+    /**
+     * A call that costs AI credits carries the month's limit: max_ai_credits
+     * and the first of the month as start_timestamp, the period of the brain
+     * figure the plugin shows. Tarsus refuses the call (HTTP 402) once the
+     * brain's credits this month reach the limit. Without a limit (0), and on
+     * every other call, the fields stay as they are.
+     *
+     * @param string $path The API path.
+     * @param array $params The form fields.
+     * @return array<string, mixed>
+     */
+    protected function limit_fields(string $path, array $params): array {
+        if (!in_array($path, self::CREDIT_PATHS, true)) {
+            return $params;
+        }
+        $limit = budget::limit();
+        if ($limit <= 0) {
+            return $params;
+        }
+        $params['max_ai_credits'] = (string) $limit;
+        $params['start_timestamp'] = (string) budget::month_start();
         return $params;
     }
 }

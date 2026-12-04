@@ -16,6 +16,9 @@
 
 namespace mod_tarsuscoach\local\client;
 
+use mod_tarsuscoach\local\support\budget;
+use mod_tarsuscoach\local\support\config;
+
 #[\PHPUnit\Framework\Attributes\CoversClass(http_client::class)]
 /**
  * The HTTP client of Tarsus, through Moodle's curl class (its answers
@@ -81,6 +84,98 @@ final class http_client_test extends \advanced_testcase {
         }
         // Moodle reports the blocked address itself (a debugging message in tests).
         $this->resetDebugging();
+    }
+
+    /**
+     * A client of a made-up Tarsus that shows the limit fields of a call.
+     *
+     * @return http_client
+     */
+    private function limited_client(): http_client {
+        return new class ('https://tarsus.example.org', 'your-api-key', 'your-brain-id') extends http_client {
+            /**
+             * The fields of a call to $path after the month's limit is added.
+             *
+             * @param string $path The API path.
+             * @param array $params The form fields.
+             * @return array
+             */
+            public function limits(string $path, array $params): array {
+                return $this->limit_fields($path, $params);
+            }
+        };
+    }
+
+    /**
+     * A call that costs AI credits carries the month's limit, counted from
+     * the first of the month like the brain figure, up to now.
+     */
+    public function test_a_call_that_costs_credits_carries_the_limit(): void {
+        $this->resetAfterTest();
+        config::set('monthly_limit', '500');
+        $fields = ['state' => 'ask', 'brain_id' => 'your-brain-id', 'api_key' => 'your-api-key'];
+
+        $sent = $this->limited_client()->limits('/api/t0/activity/generate/next/widgets', $fields);
+
+        $this->assertSame($fields + ['max_ai_credits' => '500', 'start_timestamp' => (string) budget::month_start()], $sent);
+        $this->assertArrayNotHasKey('end_timestamp', $sent);
+    }
+
+    /**
+     * Every call that costs AI credits carries it; every other call sends
+     * what it sent before.
+     */
+    public function test_only_calls_that_cost_credits_carry_the_limit(): void {
+        $this->resetAfterTest();
+        config::set('monthly_limit', '500');
+        $fields = ['state' => 'ask'];
+        $paid = [
+            '/api/t0/activity/generate/next/widgets',
+            '/api/t0/activity/generate/audio/explainer/stack',
+            '/api/t0/activity/evaluate/open-question/widget',
+            '/api/t0/activity/evaluate/cross-multiplication-question/widget',
+            '/api/t0/activity/evaluate/trade-costing-question/widget',
+        ];
+        $this->assertSame($paid, http_client::CREDIT_PATHS);
+        foreach ($paid as $path) {
+            $this->assertSame('500', $this->limited_client()->limits($path, $fields)['max_ai_credits'] ?? null, $path);
+        }
+        $free = [
+            '/api/t0/activity/retrieve/next/widgets',
+            '/api/t0/activity/evaluate/single-choice-question/widget',
+            '/api/t0/activity/evaluate/true-false-question/widget',
+            '/api/t0/activity/retrieve/widget/references',
+            '/api/t0/activity/retrieve/user/analytics',
+            '/api/t0/activity/reset/user/widgets',
+            'awareness/get/usage',
+            'access/track/text-bits',
+        ];
+        foreach ($free as $path) {
+            $this->assertSame($fields, $this->limited_client()->limits($path, $fields), $path);
+        }
+    }
+
+    /**
+     * Without a limit (0) nothing is added; until one is set, the package's
+     * included credits bound the spending, as the plugin's own check does.
+     */
+    public function test_no_limit_and_the_default_limit(): void {
+        $this->resetAfterTest();
+        $fields = ['state' => 'ask'];
+        $path = '/api/t0/activity/generate/next/widgets';
+
+        config::set('monthly_limit', '0');
+        $this->assertSame($fields, $this->limited_client()->limits($path, $fields));
+
+        config::set('monthly_limit', null);
+        config::set('plan_credits', '2500');
+        config::reset();
+        $this->assertSame(2500, budget::limit());
+        $this->assertSame('2500', $this->limited_client()->limits($path, $fields)['max_ai_credits']);
+
+        config::set('monthly_limit', '800');
+        $sent = $this->limited_client()->limits($path, $fields);
+        $this->assertSame('800', $sent['max_ai_credits'], 'a raised limit counts at once');
     }
 
     /**

@@ -4,6 +4,16 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.0.3] – 2026-12-04
+
+The monthly limit now also holds at Tarsus.
+
+### Changed
+
+- Every request that costs AI credits carries the installation's monthly limit and the start of the month. Tarsus refuses the request once the brain's AI credits this month reach the limit – also in the minute between two of the plugin's checks of the figure, for example when many learners ask at the same moment. Learners see the same message as with the plugin's own limit. Requests that cost nothing are sent as before; without a limit (`0`), nothing changes.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.0.2] – 2026-11-29
 
 One change.

@@ -4,6 +4,18 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.1.1] – 2026-12-10
+
+Ready for the Moodle plugins directory. The plugin works as before.
+
+### Changed
+
+- The package names are written in sentence case, as Moodle writes its labels: *Ask question*, *Knowledge test* and *Build knowledge*. Only the shown names change; the package of your installation stays as it is.
+- Every release has a second zip, `Tarsus-moodle-plugin-<version>-moodle-org.zip`, without the German texts. It is only for the upload to the Moodle plugins directory, which takes English and gets other languages through Moodle's translation tool (AMOS). For your own Moodle, keep using `Tarsus-moodle-plugin-<version>.zip`.
+- Moodle's plugin checks find nothing on Moodle 4.5 and 5.3: every function documents all its parameters, every file names its copyright, and the code checker of Moodle 4.5 now sees what each test covers. The checks run on every push on GitHub's machines, with PostgreSQL and with MySQL.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.1.0] – 2026-12-10
 
 Teachers can now read and correct what the coach knows.

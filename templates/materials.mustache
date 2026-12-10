@@ -19,7 +19,8 @@
 
     The teacher's list of the course material: status in the brain, whether
     this activity may use it, and the actions. The coach script carries out
-    the actions and updates the rows.
+    the actions and updates the rows. The knowledge blocks of a piece of
+    material open in the panel sliding in from the right.
 
     Classes required for JS:
     * none
@@ -34,9 +35,9 @@
     * counttotal, countindexed, countincluded - The figures above the list.
     * hasrows - Whether the course holds any material.
     * rows - The material: resourceid, hasurl, url, objecttitle and title (HTML, from format_string), showtitle, typelabel, badgeclass,
-      statuslabel, inflight, included, caninclude, actions (action, modifier, visible, label).
+      statuslabel, inflight, included, caninclude, actions (action, modifier, visible, label, icon as SVG or empty).
     * pager - The pager (mod_tarsuscoach/pager), or empty.
-    * icons - The icons, as SVG: refresh.
+    * icons - The icons, as SVG: refresh, close.
 
     Example context (json):
     {
@@ -59,10 +60,13 @@
             "inflight": false,
             "included": true,
             "caninclude": true,
-            "actions": [{"action": "reindex", "modifier": "", "visible": true, "label": "Index again"}]
+            "actions": [
+                {"action": "bits", "modifier": "tarsus-btn--bits", "visible": true, "label": "Knowledge blocks", "icon": ""},
+                {"action": "reindex", "modifier": "", "visible": true, "label": "Index again", "icon": ""}
+            ]
         }],
         "pager": "",
-        "icons": {"refresh": ""}
+        "icons": {"refresh": "", "close": ""}
     }
 }}
 <div class="tarsus-app tarsus-dashboard" id="{{id}}" data-config="{{config}}">
@@ -107,7 +111,7 @@
                     <td>
                         <div class="tarsus-actions">
                             {{#actions}}
-                            <button type="button" class="tarsus-btn tarsus-btn--sm {{modifier}}" data-action="{{action}}"{{^visible}} hidden{{/visible}}>{{label}}</button>
+                            <button type="button" class="tarsus-btn tarsus-btn--sm {{modifier}}" data-action="{{action}}"{{^visible}} hidden{{/visible}}>{{{icon}}}{{label}}</button>
                             {{/actions}}
                         </div>
                     </td>
@@ -117,5 +121,19 @@
         </table>
     </div>
     {{{pager}}}
+    <div class="tarsus-drawer" data-region="tarsus-drawer" hidden>
+        <div class="tarsus-drawer__backdrop" data-bits="close"></div>
+        <div class="tarsus-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="{{id}}-drawer-title" aria-describedby="{{id}}-drawer-subtitle" tabindex="-1">
+            <div class="tarsus-drawer__head">
+                <div class="tarsus-drawer__heading">
+                    <h2 class="tarsus-drawer__title" id="{{id}}-drawer-title" data-region="drawer-title" tabindex="-1">{{#cleanstr}}bits_title, mod_tarsuscoach{{/cleanstr}}</h2>
+                    <p class="tarsus-drawer__subtitle" id="{{id}}-drawer-subtitle" data-region="drawer-subtitle"></p>
+                </div>
+                <button type="button" class="tarsus-drawer__close" data-bits="close" title="{{#cleanstr}}panel_close, mod_tarsuscoach{{/cleanstr}}" aria-label="{{#cleanstr}}panel_close, mod_tarsuscoach{{/cleanstr}}">{{{icons.close}}}</button>
+            </div>
+            <div class="tarsus-drawer__body" data-region="drawer-body"></div>
+            <div class="tarsus-sr-only" data-region="drawer-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+    </div>
     {{/hasrows}}
 </div>

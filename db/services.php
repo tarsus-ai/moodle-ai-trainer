@@ -151,4 +151,25 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'mod/tarsuscoach:manage',
     ],
+    'mod_tarsuscoach_get_material_bits' => [
+        'classname' => 'mod_tarsuscoach\\external\\get_material_bits',
+        'description' => 'One page of the knowledge blocks the brain made from a piece of material.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'mod/tarsuscoach:manage',
+    ],
+    'mod_tarsuscoach_edit_material_bit' => [
+        'classname' => 'mod_tarsuscoach\\external\\edit_material_bit',
+        'description' => 'Change the title and text of one knowledge block of a piece of material.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'mod/tarsuscoach:manage',
+    ],
+    'mod_tarsuscoach_delete_material_bit' => [
+        'classname' => 'mod_tarsuscoach\\external\\delete_material_bit',
+        'description' => 'Delete one knowledge block of a piece of material.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'mod/tarsuscoach:manage',
+    ],
 ];

@@ -193,4 +193,45 @@ interface client_interface
      * @return array{audio: string, mimetype: string, voice: string, text: string}
      */
     public function generate_stack_audio(array $params): array;
+
+    /**
+     * One page of the blocks (bits) the brain made from a resource, and
+     * where the next page starts.
+     *
+     * @param string $resourceid The resource.
+     * @param string $offset Where the page starts: '' for the first page, else the offset of the page before.
+     * @param int $limit At most this many blocks.
+     * @return array{bits: array<int, array<string, mixed>>, offset: string} The blocks
+     *         ({@see http_client::block_item()}); offset '' after the last page.
+     */
+    public function list_bits(string $resourceid, string $offset, int $limit): array;
+
+    /**
+     * The blocks with these ids, as far as the brain still holds them.
+     *
+     * @param string[] $bitids
+     * @return array<int, array<string, mixed>> The blocks ({@see http_client::block_item()}).
+     */
+    public function find_bits(array $bitids): array;
+
+    /**
+     * Change the title and text of one block. The brain files the block
+     * anew: it comes back with a new id.
+     *
+     * @param string $bitid The block.
+     * @param string $title Its new title (may be empty).
+     * @param string $text Its new text.
+     * @return array<string, mixed> The block as it is now ({@see http_client::block_item()}).
+     */
+    public function edit_bit(string $bitid, string $title, string $text): array;
+
+    /**
+     * Delete one block of a resource. The brain keeps a resource's last
+     * block: removing the resource removes that one.
+     *
+     * @param string $bitid The block.
+     * @param string $resourceid The resource it belongs to.
+     * @return bool Whether the brain confirmed the deletion.
+     */
+    public function delete_bit(string $bitid, string $resourceid): bool;
 }

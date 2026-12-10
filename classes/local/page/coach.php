@@ -90,6 +90,12 @@ final class coach {
     public const MATERIAL_STRINGS = [
         'confirmremove_title', 'confirmremove_body', 'unexpected_error', 'session_lost', 'sync_done', 'bulk_done',
         'include_not_indexed', 'action_index', 'action_reindex', 'action_remove', 'action_retry',
+        // The knowledge blocks panel.
+        'loading', 'bits_title', 'bits_hint', 'bits_replaced', 'bits_changed', 'bits_empty', 'bits_more',
+        'bits_count', 'bits_count_one', 'bits_count_more', 'bit_item', 'bit_edited', 'bit_edit', 'bit_delete',
+        'bit_title_label', 'bit_text_label', 'bit_text_required', 'bit_save', 'bit_saving', 'bit_saved', 'bit_cancel',
+        'bit_show_more', 'bit_show_less', 'bit_delete_confirm', 'bit_delete_yes', 'bit_deleting', 'bit_deleted',
+        'bit_last', 'bit_gone', 'bit_image_alt',
     ];
 
     /**

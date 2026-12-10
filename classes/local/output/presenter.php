@@ -67,6 +67,17 @@ final class presenter
     }
 
     /**
+     * Whether the brain holds blocks of a resource in the given status:
+     * the teacher may then look at them and change them.
+     *
+     * @param string $status The index status.
+     * @return bool
+     */
+    public static function has_bits(string $status): bool {
+        return in_array($status, [status::INDEXED, status::PENDING_REINDEX], true);
+    }
+
+    /**
      * The actions the teacher may take on a resource in the given status.
      *
      * @param string $status The index status.
@@ -109,6 +120,8 @@ final class presenter
             'canreindex' => in_array('reindex', $actions, true),
             'canremove' => in_array('remove', $actions, true),
             'canretry' => in_array('retry', $actions, true),
+            // The knowledge blocks panel: the blocks the brain made of it.
+            'canbits' => self::has_bits($status),
             // Only content the brain holds may be put in an object's scope.
             'caninclude' => $status === status::INDEXED,
         ];

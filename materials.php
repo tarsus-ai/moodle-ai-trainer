@@ -32,6 +32,7 @@ use mod_tarsuscoach\local\index\reconciler;
 use mod_tarsuscoach\local\index\repository;
 use mod_tarsuscoach\local\index\status;
 use mod_tarsuscoach\local\material\resolver;
+use mod_tarsuscoach\local\output\icons;
 use mod_tarsuscoach\local\output\presenter;
 use mod_tarsuscoach\local\output\views;
 use mod_tarsuscoach\local\page\coach;
@@ -138,9 +139,13 @@ $config = [
         'action' => 'material_action',
         'include' => 'set_material_included',
         'sync' => 'sync_materials',
+        'bits' => 'get_material_bits',
+        'editBit' => 'edit_material_bit',
+        'deleteBit' => 'delete_material_bit',
     ]),
     'batchLimit' => client_interface::BATCH_LIMIT,
     'strings' => coach::strings(coach::MATERIAL_STRINGS),
+    'icons' => array_intersect_key(icons::PATHS, array_flip(['edit', 'trash'])),
 ];
 
 echo $OUTPUT->header();

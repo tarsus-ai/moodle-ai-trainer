@@ -159,7 +159,7 @@ The plugin needs a Tarsus brain: the address of the Tarsus server (the *base URL
 - **Request access:** write to [info@tarsus.ai](mailto:info@tarsus.ai?subject=Tarsus%20for%20Moodle) or [book an introductory call](https://outlook.office.com/book/Erstgespraech@tarsus.ai/). More about the product on [tarsus.ai](https://tarsus.ai).
 - **Try the coach first:** a free account on [zero.tarsus.ai](https://zero.tarsus.ai/) lets you upload your own documents and talk to the coach before anything is installed.
 - **On-premise:** Tarsus can also deploy the entire Tarsus stack on your own infrastructure if your organisation requires it. [Talk to us](mailto:info@tarsus.ai?subject=Tarsus%20on-premise).
-- **Packages:** Ask Question, Knowledge Test, Build Knowledge or Pay as you grow – see [Packages, AI credits and the monthly limit](#packages-ai-credits-and-the-monthly-limit).
+- **Packages:** Ask question, Knowledge test, Build knowledge or Pay as you grow – see [Packages, AI credits and the monthly limit](#packages-ai-credits-and-the-monthly-limit).
 
 Until a brain is configured the plugin runs in **demo mode** with simulated answers, so administrators and teachers can explore every screen.
 
@@ -378,7 +378,7 @@ The package the customer booked is recorded on the *Plan & credits* page. The pl
 
 **Features per package** – each package contains the one before it:
 
-| Feature | Ask Question | Knowledge Test | Build Knowledge | Pay as you grow |
+| Feature | Ask question | Knowledge test | Build knowledge | Pay as you grow |
 |---|:--:|:--:|:--:|:--:|
 | Ask a question: the AI answers from the documents | ✓ | ✓ | ✓ | ✓ |
 | Test knowledge: the AI creates and marks quizzes | – | ✓ | ✓ | ✓ |

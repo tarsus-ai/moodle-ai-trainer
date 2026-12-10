@@ -7,7 +7,11 @@
 # built from the tag with `git archive` (docs/ and .github/ are
 # export-ignored, see .gitattributes) - one folder "tarsuscoach", as Moodle's
 # plugin installer expects - and the release notes are the version's
-# changelog section plus install instructions and the zip's checksum.
+# changelog section plus install instructions and the zips' checksums.
+# A second zip leaves out lang/de, for the Moodle plugins directory: it takes
+# English only and gets the other languages through its translation tool
+# (AMOS). The first zip keeps the German texts for sites that install it
+# directly.
 #
 # Runs in GitHub Actions (see .github/workflows/release.yml); needs `gh`,
 # a checkout with the full history and GH_TOKEN with contents: write.
@@ -76,6 +80,9 @@ for v in $versions; do
     zip="Tarsus-moodle-plugin-$v.zip"
     git archive --format=zip --prefix=tarsuscoach/ -o "$zip" "$tag"
     sum=$(sha256sum "$zip" | cut -d ' ' -f 1)
+    orgzip="Tarsus-moodle-plugin-$v-moodle-org.zip"
+    git archive --format=zip --prefix=tarsuscoach/ -o "$orgzip" "$tag" -- . ':(exclude)lang/de'
+    orgsum=$(sha256sum "$orgzip" | cut -d ' ' -f 1)
 
     {
         echo "Tarsus for Moodle $v – activity module (mod_tarsuscoach) for Moodle 4.5 to 5.3."
@@ -93,10 +100,13 @@ for v in $versions; do
         echo
         echo "Step by step with pictures: [README]($repo_url#installation)."
         echo
-        echo "## Checksum"
+        echo "\`$orgzip\` is the same plugin without the German texts, only for the upload to the Moodle plugins directory (moodle.org), which takes English and gets the other languages through Moodle's translation tool. For your own Moodle, take \`$zip\`."
+        echo
+        echo "## Checksums"
         echo
         echo '```'
         echo "SHA-256  $sum  $zip"
+        echo "SHA-256  $orgsum  $orgzip"
         echo '```'
     } > "notes-$v.md"
 
@@ -108,6 +118,7 @@ for v in $versions; do
         --title "Tarsus for Moodle $v" \
         --notes-file "notes-$v.md" \
         "${latest[@]}" \
-        "$zip#$zip (plugin – install it in Moodle as it is)"
+        "$zip#$zip (plugin – install it in Moodle as it is)" \
+        "$orgzip#$orgzip (for the Moodle plugins directory only – without German)"
     echo "released $tag"
 done

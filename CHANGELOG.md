@@ -4,6 +4,17 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.1.0] – 2026-12-10
+
+Teachers can now read and correct what the coach knows.
+
+### Added
+
+- **Knowledge blocks** *(Wissensbausteine)* on the *Materials* page. For indexed material, the button opens a panel that slides in from the right with the blocks Tarsus made from the material – the pieces the coach uses for its answers and references. A teacher can correct a block's title and text, or delete a block; a changed block is marked *Edited*. The panel says that indexing the material again replaces the blocks and the changes – which also happens by itself when the material changes in the course. Tarsus keeps a material's last block: to remove everything, use **Remove** on the material.
+- Only teachers who may manage the activity see the panel. A block is changed or deleted only after the plugin has checked that it belongs to the material, and the material to the course. Everything else works as before: indexing, including material and the coach of the learners.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.0.3] – 2026-12-04
 
 The monthly limit now also holds at Tarsus.

@@ -121,11 +121,12 @@ final class views {
             'hasrows' => $rows !== [],
             'rows' => [],
             'pager' => $pager,
-            'icons' => ['refresh' => html::icon('refresh')],
+            'icons' => ['refresh' => html::icon('refresh'), 'close' => html::icon('close')],
         ];
         foreach ($rows as $row) {
             $actions = [];
             $buttons = [
+                ['bits', 'tarsus-btn--bits', $row['canbits'] ?? false],
                 ['index', 'tarsus-btn--primary', $row['canindex']],
                 ['reindex', '', $row['canreindex']],
                 ['retry', 'tarsus-btn--warning', $row['canretry']],
@@ -137,6 +138,7 @@ final class views {
                     'modifier' => $modifier,
                     'visible' => (bool) $visible,
                     'label' => platform::txt('action_' . $action),
+                    'icon' => $action === 'bits' ? html::icon('blocks') : '',
                 ];
             }
             $context['rows'][] = [

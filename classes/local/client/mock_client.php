@@ -168,6 +168,142 @@ class mock_client implements client_interface
         return $result;
     }
 
+    // ------------------------------------------------------------------
+    // Knowledge blocks.
+
+    /** Sample blocks of every resource. */
+    private const SAMPLE_BITS = 3;
+
+    /**
+     * Three sample blocks of the resource, on one page.
+     *
+     * @param string $resourceid The resource.
+     * @param string $offset Where the page starts (ignored: there is one page).
+     * @param int $limit At most this many blocks.
+     * @return array{bits: array<int, array<string, mixed>>, offset: string} The blocks; offset ''.
+     */
+    public function list_bits(string $resourceid, string $offset, int $limit): array {
+        $this->maybe_fail();
+
+        $bits = [];
+        for ($number = 1; $number <= min(self::SAMPLE_BITS, max(1, $limit)); $number++) {
+            $bits[] = self::sample_bit($resourceid, self::sample_bit_id($resourceid, (string) $number), $number);
+        }
+        return ['bits' => $bits, 'offset' => ''];
+    }
+
+    /**
+     * The sample blocks with these ids. A sample block's id names its
+     * resource, so it is found again in a later request.
+     *
+     * @param string[] $bitids Ids of the blocks.
+     * @return array<int, array<string, mixed>> The blocks.
+     */
+    public function find_bits(array $bitids): array {
+        $this->maybe_fail();
+
+        $found = [];
+        foreach (array_unique(array_map('strval', $bitids)) as $bitid) {
+            $resourceid = self::sample_bit_source($bitid);
+            if ($resourceid !== '') {
+                $found[] = self::sample_bit($resourceid, $bitid, 1);
+            }
+        }
+        return $found;
+    }
+
+    /**
+     * A sample block with the new title and text, under a new id, marked
+     * as changed by a person.
+     *
+     * @param string $bitid The block.
+     * @param string $title Its new title.
+     * @param string $text Its new text.
+     * @return array<string, mixed> The block as it is now.
+     */
+    public function edit_bit(string $bitid, string $title, string $text): array {
+        $this->maybe_fail();
+
+        $resourceid = self::sample_bit_source($bitid);
+        if ($resourceid === '') {
+            throw new transport_exception(400, 'mock block unknown', 'BIT ID IS UNAVAILABLE OR NO LONGER AVAILABLE');
+        }
+        $newid = self::sample_bit_id($resourceid, 'e' . substr(sha1($bitid . "\n" . $title . "\n" . $text), 0, 12));
+        return self::sample_bit($resourceid, $newid, 1, $title, $text);
+    }
+
+    /**
+     * Confirm the deletion of a sample block of the resource.
+     *
+     * @param string $bitid The block.
+     * @param string $resourceid The resource it belongs to.
+     * @return bool True.
+     */
+    public function delete_bit(string $bitid, string $resourceid): bool {
+        $this->maybe_fail();
+
+        if (self::sample_bit_source($bitid) !== $resourceid) {
+            throw new transport_exception(400, 'mock block unknown', 'BIT ID IS UNAVAILABLE OR NO LONGER AVAILABLE');
+        }
+        return true;
+    }
+
+    /**
+     * The id of a sample block: it carries its resource.
+     *
+     * @param string $resourceid The resource.
+     * @param string $suffix What tells the resource's blocks apart.
+     * @return string
+     */
+    private static function sample_bit_id(string $resourceid, string $suffix): string {
+        return 'mock-' . bin2hex($resourceid) . '-' . $suffix;
+    }
+
+    /**
+     * The resource a sample block's id carries, or '' for any other id.
+     *
+     * @param string $bitid The block.
+     * @return string
+     */
+    private static function sample_bit_source(string $bitid): string {
+        $parts = explode('-', $bitid);
+        if (count($parts) !== 3 || $parts[0] !== 'mock' || $parts[2] === '') {
+            return '';
+        }
+        $hex = $parts[1];
+        if ($hex === '' || strlen($hex) % 2 !== 0 || !ctype_xdigit($hex)) {
+            return '';
+        }
+        return (string) hex2bin($hex);
+    }
+
+    /**
+     * One sample block, as the HTTP client returns blocks.
+     *
+     * @param string $resourceid The resource.
+     * @param string $bitid The block's id.
+     * @param int $number Its place in the resource.
+     * @param string|null $title Its title; null for the sample title.
+     * @param string|null $text Its text; null for the sample text (a changed block has both).
+     * @return array<string, mixed>
+     */
+    private static function sample_bit(
+        string $resourceid,
+        string $bitid,
+        int $number,
+        ?string $title = null,
+        ?string $text = null
+    ): array {
+        return http_client::block_item([
+            'id' => $bitid,
+            'type' => 'text',
+            'title' => $title ?? 'Sample block ' . $number,
+            'text' => $text ?? 'Sample block ' . $number . ' of this material, as Tarsus makes it from the text.',
+            'redacted' => $text !== null,
+            'metadata' => ['sourceId' => $resourceid, 'bitPositionInSource' => $number],
+        ]);
+    }
+
     /**
      * Five sample voices: two German, two English and one French.
      *

@@ -40,6 +40,8 @@ final class icons
         'stop' => '<rect x="6" y="6" width="12" height="12" rx="2"/>',
         'record' => '<circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/>',
         'trash' => '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+        'edit' => '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
+        'blocks' => '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/>',
         'sources' => '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h4"/>',
         'settings' =>
             '<circle cx="12" cy="12" r="3"/>'

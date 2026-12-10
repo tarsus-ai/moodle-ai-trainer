@@ -380,6 +380,158 @@ class http_client implements client_interface
     }
 
     /**
+     * One page of the blocks the brain made from a resource. The brain
+     * pages by an offset of its own; a page is shown in the order of the
+     * source (each block's position in it).
+     *
+     * @param string $resourceid The resource.
+     * @param string $offset Where the page starts: '' for the first page.
+     * @param int $limit At most this many blocks.
+     * @return array{bits: array<int, array<string, mixed>>, offset: string} The blocks; offset '' after the last page.
+     */
+    public function list_bits(string $resourceid, string $offset, int $limit): array {
+        $params = [
+            'brain_id' => $this->brain(),
+            'resource_id' => $resourceid,
+            'limit' => (string) max(1, $limit),
+        ];
+        if ($offset !== '') {
+            $params['offset'] = $offset;
+        }
+        $body = $this->send('GET', 'access/retrieve/resource-bits', $params);
+
+        $bits = self::block_items($body['access']['bits'] ?? []);
+        usort($bits, static fn(array $a, array $b): int => $a['position'] <=> $b['position']);
+
+        return ['bits' => $bits, 'offset' => self::str($body['access']['offset'] ?? '')];
+    }
+
+    /**
+     * The blocks with these ids, as far as the brain still holds them.
+     *
+     * @param string[] $bitids Ids of the blocks.
+     * @return array<int, array<string, mixed>> The blocks.
+     */
+    public function find_bits(array $bitids): array {
+        $ids = array_values(array_unique(array_filter(array_map('strval', $bitids), 'strlen')));
+        if ($ids === []) {
+            return [];
+        }
+        $body = $this->send('GET', 'access/retrieve/selected-bits', [
+            'brain_id' => $this->brain(),
+            'bit_ids' => json_encode($ids),
+        ]);
+
+        return self::block_items($body['access']['bits'] ?? []);
+    }
+
+    /**
+     * Change the title and text of one block. The brain files the block
+     * anew, under a new id, and marks it as changed by a person.
+     *
+     * @param string $bitid The block.
+     * @param string $title Its new title (may be empty).
+     * @param string $text Its new text.
+     * @return array<string, mixed> The block as it is now.
+     */
+    public function edit_bit(string $bitid, string $title, string $text): array {
+        $body = $this->send('PUT', 'access/edit/bit', [
+            'brain_id' => $this->brain(),
+            'bit_id' => $bitid,
+            'title' => $title,
+            'text' => $text,
+        ]);
+
+        $bit = $body['access']['bit'] ?? null;
+        if (!is_array($bit)) {
+            throw new transport_exception(0, 'malformed block from access/edit/bit');
+        }
+        return self::block_item($bit);
+    }
+
+    /**
+     * Delete one block of a resource. The brain refuses to delete a
+     * resource's last block.
+     *
+     * @param string $bitid The block.
+     * @param string $resourceid The resource it belongs to.
+     * @return bool Whether the brain confirmed the deletion.
+     */
+    public function delete_bit(string $bitid, string $resourceid): bool {
+        $body = $this->send('DELETE', 'access/delete/bit', [
+            'brain_id' => $this->brain(),
+            'bit_id' => $bitid,
+            'resource_id' => $resourceid,
+        ]);
+
+        return ($body['access']['bit']['deleted'] ?? false) === true;
+    }
+
+    /**
+     * The blocks of an answer, each as {@see block_item()}; entries that
+     * are not blocks are left out.
+     *
+     * @param mixed $bits What the brain sent.
+     * @return array<int, array<string, mixed>>
+     */
+    private static function block_items($bits): array {
+        $items = [];
+        foreach (is_array($bits) ? $bits : [] as $bit) {
+            if (!is_array($bit)) {
+                continue;
+            }
+            $item = self::block_item($bit);
+            if ($item['id'] !== '') {
+                $items[] = $item;
+            }
+        }
+        return $items;
+    }
+
+    /**
+     * One block as the knowledge blocks panel shows and edits it: its
+     * title and text as the brain keeps them (the text a teacher changes),
+     * the picture of an image block, whether a person changed it, and the
+     * resource it belongs to.
+     *
+     * @param array $bit The block as the brain keeps it.
+     * @return array<string, mixed> id, type, title, text, image, position, edited and sourceid.
+     */
+    public static function block_item(array $bit): array {
+        // A block is either flat or a vector-store point with the block in its payload.
+        if (isset($bit['payload']) && is_array($bit['payload'])) {
+            $bit = $bit['payload'] + ['id' => $bit['id'] ?? ''];
+        }
+        $metadata = (array) ($bit['metadata'] ?? []);
+        $data = $bit['data'] ?? null;
+        $type = strtolower(self::str($bit['type'] ?? 'text'));
+        $text = self::str($bit['text'] ?? '');
+        $image = '';
+        if ($type === 'image') {
+            if (is_array($data)) {
+                $image = media::image_from_base64(self::str($data['content'] ?? ''), self::str($data['extension'] ?? ''));
+            }
+            if ($image === '') {
+                $image = media::image(self::str($bit['url'] ?? ''));
+            }
+        }
+        if (trim($text) === '@BLANK') {
+            // Tarsus marks a picture without a description this way.
+            $text = '';
+        }
+        return [
+            'id' => self::str($bit['id'] ?? ''),
+            'type' => $type !== '' ? $type : 'text',
+            'title' => self::str($bit['title'] ?? ''),
+            'text' => $text,
+            'image' => $image,
+            'position' => is_numeric($metadata['bitPositionInSource'] ?? null) ? (float) $metadata['bitPositionInSource'] : 0.0,
+            'edited' => ($bit['redacted'] ?? false) === true,
+            'sourceid' => self::str($metadata['sourceId'] ?? ''),
+        ];
+    }
+
+    /**
      * Every brain the configured API key can reach. Sent without a brain
      * id, so the brains can be listed before one has been chosen.
      *

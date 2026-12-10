@@ -81,6 +81,7 @@ class reconciler
     /**
      * Reconcile one container.
      *
+     * @param int  $containerref The course.
      * @param int  $uploadbudget How many changed bits to re-send right away.
      * @param bool $deliver      Whether to call the brain now; when false only
      *                           the local map is updated and the deliveries
@@ -208,6 +209,7 @@ class reconciler
     /**
      * Reconcile every container with index rows (cron).
      *
+     * @param int $uploadbudget How many changed bits to re-send right away, across all courses.
      * @return array{containers: int, withdrawn: int, changed: int, uploaded: int, failed: int, confirmed: int}
      */
     public function reconcile_all(int $uploadbudget): array {
@@ -238,6 +240,7 @@ class reconciler
     /**
      * Retry outstanding deletions, at most once per request unless forced.
      *
+     * @param bool $force Whether to sweep even when this request already did.
      * @return int How many rows were cleared.
      */
     public function sweep(bool $force = false): int {
@@ -283,7 +286,8 @@ class reconciler
     /**
      * Untrack a whole container and forget its rows.
      *
-     * @param array<string, \stdClass> $rows
+     * @param int $containerref The course.
+     * @param array $rows The course's rows, keyed by resource id.
      */
     private function withdraw_container(int $containerref, array $rows): bool {
         foreach ($rows as $resourceid => $row) {
@@ -303,6 +307,8 @@ class reconciler
 
     /**
      * Run an outbound call, never letting its failure escape.
+     *
+     * @param callable $call The call, without arguments.
      */
     private function deliver(callable $call): bool {
         try {

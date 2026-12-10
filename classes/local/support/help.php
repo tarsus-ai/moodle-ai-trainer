@@ -77,6 +77,8 @@ final class help
 
     /**
      * The privacy-friendly player URL of a YouTube or Vimeo link, '' for others.
+     *
+     * @param string $url The video link.
      */
     public static function embed_url(string $url): string {
         $host = strtolower((string) parse_url($url, PHP_URL_HOST));

@@ -41,6 +41,8 @@ final class scope
      * The brain-side conversation context id of a Tarsus object. Site
      * scoped, so two installations sharing a brain never share a
      * conversation.
+     *
+     * @param int $objid The Tarsus object.
      */
     public static function conversation_context_id(int $objid): string {
         return config::site_token() . ':tarsus:' . $objid;

@@ -140,7 +140,7 @@ final class learner_api
      *
      * @param string $status success, noscope, disabled, blocked or error.
      * @param string $error The message for the user; '' when there is none.
-     * @param array<string, mixed> $extra Further values of the result.
+     * @param array $extra Further values of the result.
      * @return array<string, mixed>
      */
     private static function result(string $status, string $error = '', array $extra = []): array {
@@ -149,6 +149,8 @@ final class learner_api
 
     /**
      * Whether a value is an id as Tarsus issues them (widget, stack).
+     *
+     * @param string $value The value to check.
      */
     public static function is_id(string $value): bool {
         $length = strlen($value);
@@ -158,9 +160,9 @@ final class learner_api
     /**
      * Run a guarded brain call and map its failures to results.
      *
-     * @param callable(): array<string, mixed> $call
+     * @param callable $call The brain call, without arguments.
      * @param bool $charged Whether the call may cost credits (refused once the month's limit is reached).
-     * @param callable(array<string, mixed>): array<string, mixed> $then
+     * @param callable $then Turns the brain's answer into the result.
      * @param string $context For the message and the log.
      * @return array<string, mixed>
      */
@@ -185,6 +187,7 @@ final class learner_api
      * page comes first; older pages follow at multiples of the page size
      * as the learner scrolls up.
      *
+     * @param int $offset Where the page starts: 0 for the newest, then multiples of the page size.
      * @return array<string, mixed>
      */
     public function feed(int $offset): array {
@@ -210,7 +213,7 @@ final class learner_api
     /**
      * The shaped items of one feed page and whether an older page may follow.
      *
-     * @param array<string, mixed> $response
+     * @param array $response
      * @return array{items: array<int, array<string, mixed>>, hasmore: bool}
      */
     public static function feed_page(array $response): array {
@@ -231,6 +234,9 @@ final class learner_api
      * Answer a typed question. $replywidget / $replystack anchor it on a
      * card or answer, or on a whole learning unit ("ask about this").
      *
+     * @param string $query The learner's question.
+     * @param string $replywidget The card or answer the question is about, or ''.
+     * @param string $replystack The learning unit the question is about, or ''.
      * @return array<string, mixed>
      */
     public function ask(string $query, string $replywidget = '', string $replystack = ''): array {
@@ -248,6 +254,11 @@ final class learner_api
      * Answer a spoken question: the recording goes to Tarsus, which turns
      * it into text and answers it. The text comes back as the question.
      *
+     * @param string $file The path of the recording.
+     * @param string $mimetype Its MIME type; '' when unknown.
+     * @param string $filename Its file name; '' when unknown.
+     * @param string $replywidget The card or answer the question is about, or ''.
+     * @param string $replystack The learning unit the question is about, or ''.
      * @return array<string, mixed>
      */
     public function ask_voice(
@@ -274,7 +285,7 @@ final class learner_api
      * Answer a typed or spoken question from the material in scope. It is
      * anchored on the learning unit it is about, else on the card or answer.
      *
-     * @param array<string, mixed> $question The query, or the recording.
+     * @param array $question The query, or the recording.
      * @param string $replywidget The card or answer the question is about, or ''.
      * @param string $replystack The learning unit the question is about, or ''.
      * @param string $context ask or voice: for the ledger, the message and the log.
@@ -346,6 +357,8 @@ final class learner_api
      * its type, with a link to the material in ILIAS where the learner may
      * open it.
      *
+     * @param string $widgetid The answer's widget id.
+     * @param string $state The mode it was given in: ask, discuss, learn or practice.
      * @return array<string, mixed>
      */
     public function references(string $widgetid, string $state): array {
@@ -384,7 +397,7 @@ final class learner_api
      * One source as the coach shows it: its text as HTML, its table rows,
      * its picture, and a link to the material when the learner may open it.
      *
-     * @param array<string, mixed> $bit A source bit as Tarsus sends it.
+     * @param array $bit A source bit as Tarsus sends it.
      * @return array<string, mixed>
      */
     private function shape_reference(array $bit): array {
@@ -459,7 +472,7 @@ final class learner_api
      * types), 'answers' (rule of three) or 'table' + 'columns' (a task
      * table: rows of cell values under the columns the question came with).
      *
-     * @param array<string, mixed> $payload
+     * @param array $payload
      * @return array<string, mixed>
      */
     public function practice_check(array $payload): array {
@@ -616,6 +629,7 @@ final class learner_api
     /**
      * Have the brain read a learning unit aloud.
      *
+     * @param string $stackid The learning unit's id.
      * @return array<string, mixed>
      */
     public function stack_audio(string $stackid): array {

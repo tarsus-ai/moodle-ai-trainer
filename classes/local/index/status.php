@@ -124,6 +124,9 @@ final class status
 
     /**
      * Whether a transition is allowed; a no-op transition always is.
+     *
+     * @param string $from The current status.
+     * @param string $to The new status.
      */
     public static function can_transition(string $from, string $to): bool {
         if ($from === $to) {

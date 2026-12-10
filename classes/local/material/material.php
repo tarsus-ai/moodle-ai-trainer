@@ -63,7 +63,7 @@ final class material
      * @param string $title The bit's own title (the object's, or a link's).
      * @param string $objecttitle The source object's title.
      * @param string $fingerprint A cheap fingerprint of the source that changes with its content.
-     * @param array<string, mixed> $source Source details (rid, mimetype, url, page ids, ...).
+     * @param array $source Source details (rid, mimetype, url, page ids, ...).
      */
     public function __construct(
         string $resourceid,

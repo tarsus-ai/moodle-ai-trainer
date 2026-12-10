@@ -51,6 +51,8 @@ final class client_factory
 
     /**
      * Force a client (tests).
+     *
+     * @param ?client_interface $client The client to use; null to use the configured one again.
      */
     public static function override(?client_interface $client): void {
         self::$override = $client;

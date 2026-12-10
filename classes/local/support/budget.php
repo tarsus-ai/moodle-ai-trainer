@@ -61,6 +61,8 @@ final class budget
     /**
      * Midnight of the first day of the month containing $time, in the
      * installation's time zone.
+     *
+     * @param ?int $time A Unix timestamp; null for now.
      */
     public static function month_start(?int $time = null): int {
         $date = self::local($time ?? time());
@@ -165,6 +167,7 @@ final class budget
      * Ask the brain what it charged this month and remember the answer.
      * Failures keep the previous figure; nothing is thrown.
      *
+     * @param bool $force Whether to ask even when the figure is recent.
      * @return array{credits: float, fetched: int, items: array}|null The current figure.
      */
     public static function refresh_remote(bool $force = false): ?array {
@@ -248,6 +251,8 @@ final class budget
     /**
      * Whether the month's limit is reached. With $refresh the brain's
      * figure is fetched first when it is older than a minute.
+     *
+     * @param bool $refresh Whether to fetch the brain's figure first when it is older than a minute.
      */
     public static function exhausted(bool $refresh = false): bool {
         if (!self::has_limit()) {
@@ -302,6 +307,10 @@ final class budget
      * The arithmetic of {@see overage()}: credits beyond the included
      * amount, priced per credit.
      *
+     * @param float $used The credits used.
+     * @param int $included The credits the package includes.
+     * @param float $price The price of one extra credit.
+     * @param bool $billedbytarsus Whether Tarsus bills the extra credits itself (the cost here is then 0).
      * @return array{used: float, cost: float, included: int, charged: float}
      */
     public static function overage_of(float $used, int $included, float $price, bool $billedbytarsus = false): array {
@@ -317,6 +326,8 @@ final class budget
     /**
      * A credit figure for people: whole numbers without decimals, fractions
      * with two (1,234.57 / 1.234,57).
+     *
+     * @param float $credits The credit figure.
      */
     public static function format(float $credits): string {
         $decimals = abs($credits - round($credits)) < 0.005 ? 0 : 2;

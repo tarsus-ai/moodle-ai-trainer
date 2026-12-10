@@ -301,7 +301,7 @@ final class settings_api
      * Check submitted values and apply them to the settings. Values not
      * submitted keep their stored value; locked ones always do.
      *
-     * @param array<string, mixed> $values
+     * @param array $values
      * @return array<string, string> Field name => error message; empty when applied.
      */
     public function apply(array $values): array {
@@ -400,7 +400,7 @@ final class settings_api
     /**
      * Apply and store the values sent from the settings panel.
      *
-     * @param array<string, mixed> $values
+     * @param array $values
      * @return array<string, mixed>
      */
     public function save(array $values): array {

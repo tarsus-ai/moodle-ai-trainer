@@ -12,6 +12,7 @@
  *
  * Built into the plugin's amd/src/markdown-lazy.js (npm run build); Moodle's build minifies it.
  *
+ * @copyright 2026 Tarsus GmbH (this file)
  * @license GPL-3.0-or-later (this file); the bundled libraries are MIT.
  */
 import {unified} from 'unified';

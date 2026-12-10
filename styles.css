@@ -2,7 +2,11 @@
  * Every rule is limited to the plugin's own pages (the body classes path-mod-tarsuscoach and
  * path-admin-mod-tarsuscoach), as Moodle loads this file on every page.
  * The screens paint their own surfaces (cards, pads, chips, tracks) from the --tz-* colours, so they look
- * the same in every theme; in Moodle's dark colour mode they take dark ones (end of the file). */
+ * the same in every theme; in Moodle's dark colour mode they take dark ones (end of the file).
+ *
+ * @copyright  2026 Tarsus GmbH
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 :is(.path-mod-tarsuscoach, .path-admin-mod-tarsuscoach) .tarsus-app,
 :is(.path-mod-tarsuscoach, .path-admin-mod-tarsuscoach) .tarsus-lightbox {
     --tz-fg: #1d2125;

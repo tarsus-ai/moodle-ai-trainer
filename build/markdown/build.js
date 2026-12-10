@@ -7,6 +7,7 @@
  *
  * Run: npm ci && npm run build
  *
+ * @copyright 2026 Tarsus GmbH
  * @license GPL-3.0-or-later
  */
 import {build} from 'esbuild';

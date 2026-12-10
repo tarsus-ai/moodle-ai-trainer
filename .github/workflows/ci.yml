@@ -1,6 +1,7 @@
 # Runs Moodle's plugin checks on every push, on GitHub's machines: the
 # oldest and the newest supported Moodle (4.5 and 5.3), each with
-# PostgreSQL and with MySQL, on the lowest and the highest PHP they take.
+# PostgreSQL 17 and with MySQL 8.4, on the lowest and the highest PHP
+# they take.
 # The same checks as the Moodle plugins directory: PHP lint, code style,
 # PHPDoc, plugin validation, upgrade savepoints, templates, JavaScript
 # build, PHPUnit and Behat.
@@ -29,7 +30,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16
+        image: postgres:17
         env:
           POSTGRES_USER: postgres
           POSTGRES_HOST_AUTH_METHOD: trust

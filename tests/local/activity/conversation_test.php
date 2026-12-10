@@ -16,6 +16,7 @@
 
 namespace mod_tarsuscoach\local\activity;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(conversation::class)]
 /**
  * The language sent to the brain: the learner's own when the brain knows
  * it, English for any other.
@@ -26,7 +27,6 @@ namespace mod_tarsuscoach\local\activity;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\activity\conversation
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(conversation::class)]
 final class conversation_test extends \advanced_testcase {
     /**
      * Moodle languages and what the brain is told.

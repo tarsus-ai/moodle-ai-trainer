@@ -16,6 +16,7 @@
 
 namespace mod_tarsuscoach\local\client;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(http_client::class)]
 /**
  * The knowledge blocks in the HTTP client of Tarsus: what each call
  * sends and how the answers are read (answers mocked; no request leaves
@@ -27,7 +28,6 @@ namespace mod_tarsuscoach\local\client;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\client\http_client
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(http_client::class)]
 final class http_client_bits_test extends \advanced_testcase {
     /** A tiny PNG picture, as image blocks carry pictures. */
     private const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';

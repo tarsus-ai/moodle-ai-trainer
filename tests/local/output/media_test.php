@@ -16,6 +16,7 @@
 
 namespace mod_tarsuscoach\local\output;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(media::class)]
 /**
  * The pictures Tarsus sends: only data of known image types and https
  * links reach the page.
@@ -26,7 +27,6 @@ namespace mod_tarsuscoach\local\output;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\output\media
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(media::class)]
 final class media_test extends \advanced_testcase {
     /**
      * Provider for test_image.

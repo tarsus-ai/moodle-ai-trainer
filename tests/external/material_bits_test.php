@@ -24,6 +24,10 @@ use mod_tarsuscoach\local\index\status;
 use mod_tarsuscoach\local\material\resource_id;
 use mod_tarsuscoach\local\service\manager_api;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(get_material_bits::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(edit_material_bit::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(delete_material_bit::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(manager_api::class)]
 /**
  * The knowledge blocks on the materials page, called the way the page
  * calls them (demo mode answers instead of Tarsus): who may call them,
@@ -38,10 +42,6 @@ use mod_tarsuscoach\local\service\manager_api;
  * @covers     \mod_tarsuscoach\external\delete_material_bit
  * @covers     \mod_tarsuscoach\local\service\manager_api
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(get_material_bits::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(edit_material_bit::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(delete_material_bit::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(manager_api::class)]
 final class material_bits_test extends \advanced_testcase {
     /** What Tarsus answers when a resource's last block is to be deleted. */
     private const LAST_BLOCK = 'AT LEAST ONE BIT IS REQUIRED. TO DELETE ALL BITS UNTRACK THE ENTIRE RESOURCE';

@@ -16,6 +16,7 @@
 
 namespace mod_tarsuscoach\local\support;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(help::class)]
 /**
  * The help links the administrator lists, one per line, and the videos
  * among them.
@@ -26,7 +27,6 @@ namespace mod_tarsuscoach\local\support;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\support\help
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(help::class)]
 final class help_test extends \advanced_testcase {
     /**
      * Titles, plain addresses and comments.

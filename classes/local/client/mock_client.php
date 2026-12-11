@@ -87,7 +87,7 @@ class mock_client implements client_interface
      * Pretend to track a resource. Nothing is sent; the bit reference is
      * made from the resource id.
      *
-     * @param array<string, mixed> $resource Resource payload; only 'resource_id' is read.
+     * @param array $resource Resource payload; only 'resource_id' is read.
      * @return array<string, mixed> 'status' per $async and a mock 'bitref'.
      */
     public function track_resource(array $resource): array {
@@ -364,7 +364,7 @@ class mock_client implements client_interface
      * call of a conversation brings the welcome too, and everything goes
      * into the stored feed.
      *
-     * @param array<string, mixed> $params Conversation parameters incl. 'query' or 'audiofile', 'replytostack', 'replytowidget'.
+     * @param array $params Conversation parameters incl. 'query' or 'audiofile', 'replytostack', 'replytowidget'.
      * @return array{answer: string, html: string, question: string, widgetid: string, sources: bool,
      *     messages: array<int, array{title: string, text: string}>, progress: array<string, float>}
      *     The answer with its question and widget id, the messages and the progress figures.
@@ -442,6 +442,9 @@ class mock_client implements client_interface
 
     /**
      * One of the bundled interactive demo pages, in the user's language.
+     *
+     * @param string $name The page's file name in assets/mock, without .html.
+     * @param bool $de Whether the page is shown in German.
      */
     private static function page(string $name, bool $de): string {
         $file = dirname(__DIR__, 3) . '/assets/mock/' . $name . '.html';
@@ -455,7 +458,7 @@ class mock_client implements client_interface
      * comes as a spreadsheet task, as the brain does it. The questions go
      * into the stored feed.
      *
-     * @param array<string, mixed> $params Conversation parameters plus 'questiontypes'.
+     * @param array $params Conversation parameters plus 'questiontypes'.
      * @return array{widgets: array, progress: array} The question widgets and the progress figures.
      */
     public function generate_practice_widget(array $params): array {
@@ -504,7 +507,7 @@ class mock_client implements client_interface
      * stacks with a motivation between them, then the farewell. Once the
      * path is finished, the farewell comes again as a replay.
      *
-     * @param array<string, mixed> $params Conversation parameters with optional 'interactiontype'.
+     * @param array $params Conversation parameters with optional 'interactiontype'.
      * @return array{items: array, progress: array, replay: bool} Learn items, progress figures and the replay flag.
      */
     public function generate_learn_widget(array $params): array {
@@ -587,7 +590,7 @@ class mock_client implements client_interface
      * photo, one with sound), an interactive page when the interaction is
      * AI-driven, and a check question.
      *
-     * @param array<string, mixed> $state The demo's state for this learner.
+     * @param array $state The demo's state for this learner.
      * @param int $step Which stack of the demo course this is.
      * @param bool $de Whether the learner reads German.
      * @param bool $interactive Whether one slide is an interactive page.
@@ -664,7 +667,7 @@ class mock_client implements client_interface
      * are earned once per question, and the verdict goes into the stored
      * feed.
      *
-     * @param array<string, mixed> $params Conversation parameters plus 'widgetid', 'widgettype', 'state' and the answer.
+     * @param array $params Conversation parameters plus 'widgetid', 'widgettype', 'state' and the answer.
      * @return array<string, mixed> The verdict and the progress figures.
      */
     public function evaluate_practice_answer(array $params): array {
@@ -829,7 +832,7 @@ class mock_client implements client_interface
     /**
      * Read one page of the stored feed, newest page first.
      *
-     * @param array<string, mixed> $params Conversation parameters plus 'offset' and 'pagesize'.
+     * @param array $params Conversation parameters plus 'offset' and 'pagesize'.
      * @return array{items: array, rawcount: int, progress: array} Feed items, raw widget count and progress figures.
      */
     public function retrieve_feed(array $params): array {
@@ -938,7 +941,7 @@ class mock_client implements client_interface
     /**
      * A short chime in place of the spoken learning unit.
      *
-     * @param array<string, mixed> $params Conversation parameters with optional 'voice'.
+     * @param array $params Conversation parameters with optional 'voice'.
      * @return array{audio: string, mimetype: string, voice: string, text: string} Base64 WAV, its type, voice and text.
      */
     public function generate_stack_audio(array $params): array {
@@ -957,7 +960,7 @@ class mock_client implements client_interface
      * The bundled demo page of a live interaction, in the user's language
      * and with the coach's name.
      *
-     * @param array<string, mixed> $params Conversation parameters with optional 'robotname'.
+     * @param array $params Conversation parameters with optional 'robotname'.
      * @return array{page: string, progress: array<string, float>} The page and the progress figures.
      */
     public function start_discuss(array $params): array {
@@ -977,7 +980,7 @@ class mock_client implements client_interface
      * table, two pictures, audio, video and a question. The same for every
      * answer.
      *
-     * @param array<string, mixed> $params Not used; every answer gets the same samples.
+     * @param array $params Not used; every answer gets the same samples.
      * @return array<int, array<string, mixed>> The sample bits.
      */
     public function get_references(array $params): array {
@@ -1115,7 +1118,7 @@ Grünes Licht wird reflektiert."],
      * Read the learner's stored demo conversation, with defaults for what
      * is missing.
      *
-     * @param array<string, mixed> $params Conversation parameters; 'contextid' and 'userid' are read.
+     * @param array $params Conversation parameters; 'contextid' and 'userid' are read.
      * @return array<string, mixed> The stored state.
      */
     private function load(array $params): array {
@@ -1132,8 +1135,8 @@ Grünes Licht wird reflektiert."],
      * Store the learner's demo conversation, keeping only the last 300
      * feed items.
      *
-     * @param array<string, mixed> $params Conversation parameters; 'contextid' and 'userid' are read.
-     * @param array<string, mixed> $state The state to store.
+     * @param array $params Conversation parameters; 'contextid' and 'userid' are read.
+     * @param array $state The state to store.
      */
     private function save(array $params, array $state): void {
         // Keep the stored history bounded.
@@ -1151,7 +1154,7 @@ Grünes Licht wird reflektiert."],
      * experience points, learn progress from the learning units (full once
      * the path is finished), and their average.
      *
-     * @param array<string, mixed> $state The stored state.
+     * @param array $state The stored state.
      * @return array<string, float> The progress figures.
      */
     private static function progress_of(array $state): array {
@@ -1174,7 +1177,7 @@ Grünes Licht wird reflektiert."],
      * Whether to answer in German: the user's language is German. Without
      * a language the demo answers in English.
      *
-     * @param array<string, mixed> $params Conversation parameters with optional 'userlanguage'.
+     * @param array $params Conversation parameters with optional 'userlanguage'.
      * @return bool True for German.
      */
     private static function de(array $params): bool {
@@ -1226,7 +1229,8 @@ Grünes Licht wird reflektiert."],
     /**
      * The learner-facing shape of a bank question (no solution).
      *
-     * @param array<string, mixed> $question
+     * @param string $id The question's id.
+     * @param array $question
      * @return array<string, mixed>
      */
     private static function public_question(string $id, array $question): array {
@@ -1259,6 +1263,7 @@ Grünes Licht wird reflektiert."],
     /**
      * A small bank covering every supported question type.
      *
+     * @param bool $de Whether the questions are in German.
      * @return array<int, array<string, mixed>>
      */
     private static function question_bank(bool $de): array {

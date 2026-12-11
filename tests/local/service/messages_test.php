@@ -18,6 +18,7 @@ namespace mod_tarsuscoach\local\service;
 
 use mod_tarsuscoach\local\client\transport_exception;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(messages::class)]
 /**
  * "Test connection" names a refused key as such: Tarsus answers a key,
  * brain or license key it does not accept with an upper-case sentence; an
@@ -29,7 +30,6 @@ use mod_tarsuscoach\local\client\transport_exception;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_tarsuscoach\local\service\messages
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(messages::class)]
 final class messages_test extends \advanced_testcase {
     /**
      * Tarsus's answers: HTTP status, body, whether the key, brain or license key is refused.

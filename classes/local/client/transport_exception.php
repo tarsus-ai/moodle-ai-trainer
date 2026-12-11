@@ -67,6 +67,8 @@ class transport_exception extends \RuntimeException
      * Whether Tarsus's message contains a phrase (case-insensitive). Tarsus
      * answers refusals with an upper-case sentence such as "UNKNOWN OR
      * INACTIVE API KEY" as the whole body.
+     *
+     * @param string $phrase The phrase to look for.
      */
     public function says(string $phrase): bool {
         return $phrase !== '' && stripos($this->body, $phrase) !== false;

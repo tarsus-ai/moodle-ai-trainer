@@ -61,6 +61,8 @@ class indexer
 
     /**
      * Index one material by its resource id (opt-in per-item action).
+     *
+     * @param string $resourceid The resource id.
      */
     public function index_resource(string $resourceid): bool {
         $material = $this->resolver->resolve_by_resource_id($resourceid);
@@ -72,6 +74,8 @@ class indexer
 
     /**
      * Force a re-index of one resource.
+     *
+     * @param string $resourceid The resource id.
      */
     public function reindex_resource(string $resourceid): bool {
         $row = $this->repo->get($resourceid);
@@ -94,6 +98,8 @@ class indexer
 
     /**
      * Mark one resource for removal from the brain.
+     *
+     * @param string $resourceid The resource id.
      */
     public function remove_resource(string $resourceid): bool {
         $row = $this->repo->get($resourceid);
@@ -107,6 +113,8 @@ class indexer
 
     /**
      * Retry one resource stuck in the error state.
+     *
+     * @param string $resourceid The resource id.
      */
     public function retry_resource(string $resourceid): bool {
         $row = $this->repo->get($resourceid);
@@ -126,6 +134,7 @@ class indexer
      * stable state - there is no queue to pick it up later - and the
      * failure propagates so the caller can show it.
      *
+     * @param string $resourceid The resource id.
      * @throws blocked_exception|transport_exception
      */
     public function execute_now(string $resourceid): void {
@@ -167,6 +176,7 @@ class indexer
     /**
      * Decide and mark one material.
      *
+     * @param material $material The material.
      * @param bool $onlytracked When true, skip materials that have no row yet.
      */
     public function index_material(material $material, bool $onlytracked = false): bool {

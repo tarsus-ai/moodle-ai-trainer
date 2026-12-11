@@ -35,7 +35,7 @@ final class replay_exception extends \RuntimeException
     /**
      * Keep the widget Tarsus sent again; the exception code is 409.
      *
-     * @param array<string, mixed> $widget The widget Tarsus sent again.
+     * @param array $widget The widget Tarsus sent again.
      */
     public function __construct(array $widget) {
         $this->widget = $widget;

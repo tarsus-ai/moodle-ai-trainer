@@ -47,7 +47,7 @@ interface client_interface
     /**
      * Track (index) a resource into the brain.
      *
-     * @param array<string, mixed> $resource Resource payload (type, resource_id, context_id, title, text|url|file).
+     * @param array $resource Resource payload (type, resource_id, context_id, title, text|url|file).
      * @return array<string, mixed> Result with at least 'status' and optional 'bitref'.
      */
     public function track_resource(array $resource): array;
@@ -72,6 +72,7 @@ interface client_interface
     /**
      * Brain-side status of one tracked resource.
      *
+     * @param string $resourceid The resource id.
      * @return array<string, mixed> Result with at least 'status'.
      */
     public function get_resource_status(string $resourceid): array;
@@ -102,6 +103,8 @@ interface client_interface
      * What the brain charged between two Unix timestamps, as the brain
      * reports it (credits may be fractions).
      *
+     * @param int $start Start of the period, as a Unix timestamp.
+     * @param int $end End of the period, as a Unix timestamp.
      * @return array{total: float, items: array<int, array{key: string, name: string, service: string, credits: float}>}
      */
     public function get_usage(int $start, int $end): array;
@@ -111,7 +114,7 @@ interface client_interface
      * question travels as 'audiofile' (a local path), 'audiomimetype' and
      * 'audioname' instead of 'query'.
      *
-     * @param array<string, mixed> $params conversation parameters incl. 'query', 'replytostack', 'replytowidget'.
+     * @param array $params conversation parameters incl. 'query', 'replytostack', 'replytowidget'.
      * @return array{answer: string, html: string, question: string, widgetid: string, sources: bool,
      *     messages: array<int, array{title: string, text: string}>, progress: array<string, float>}
      */
@@ -120,7 +123,7 @@ interface client_interface
     /**
      * Start a live interaction (state discuss) and return its page.
      *
-     * @param array<string, mixed> $params conversation parameters plus optional 'voice'.
+     * @param array $params conversation parameters plus optional 'voice'.
      * @return array{page: string, progress: array<string, float>}
      */
     public function start_discuss(array $params): array;
@@ -128,7 +131,7 @@ interface client_interface
     /**
      * The source bits of one answer, in the order of their material.
      *
-     * @param array<string, mixed> $params contextid, userid, state, widgetid
+     * @param array $params contextid, userid, state, widgetid
      * @return array<int, array<string, mixed>>
      */
     public function get_references(array $params): array;
@@ -136,6 +139,7 @@ interface client_interface
     /**
      * Every given learner's figures in one context.
      *
+     * @param string $contextid The brain-side conversation context id.
      * @param string[] $userids Pseudonymised user ids.
      * @return array<string, array<string, float>> User id => figures.
      */
@@ -144,6 +148,10 @@ interface client_interface
     /**
      * How one learner's experience points and learning units grew.
      *
+     * @param string $contextid The brain-side conversation context id.
+     * @param string $userid The pseudonymised user id.
+     * @param int $start Start of the period, as a Unix timestamp.
+     * @param int $end End of the period, as a Unix timestamp.
      * @return array{xp: array<int, array{x: int, y: float}>, units: array<int, array{x: int, y: float}>}
      */
     public function get_user_analytics(string $contextid, string $userid, int $start, int $end): array;
@@ -151,7 +159,7 @@ interface client_interface
     /**
      * Generate the next practice question widgets (Test knowledge).
      *
-     * @param array<string, mixed> $params
+     * @param array $params
      * @return array{widgets: array, progress: array}
      */
     public function generate_practice_widget(array $params): array;
@@ -160,7 +168,7 @@ interface client_interface
      * Generate the next learning unit (Build knowledge). 'replay' is true
      * when Tarsus sent a widget again (HTTP 409) instead of a new one.
      *
-     * @param array<string, mixed> $params
+     * @param array $params
      * @return array{items: array, progress: array, replay: bool}
      */
     public function generate_learn_widget(array $params): array;
@@ -168,7 +176,7 @@ interface client_interface
     /**
      * Evaluate a learner's answer to a question widget.
      *
-     * @param array<string, mixed> $params
+     * @param array $params
      * @return array<string, mixed>
      */
     public function evaluate_practice_answer(array $params): array;
@@ -176,20 +184,23 @@ interface client_interface
     /**
      * Read one page of the interleaved activity feed back from the brain.
      *
-     * @param array<string, mixed> $params
+     * @param array $params
      * @return array{items: array, rawcount: int, progress: array}
      */
     public function retrieve_feed(array $params): array;
 
     /**
      * Erase one user's conversation in one activity context.
+     *
+     * @param string $contextid The brain-side conversation context id.
+     * @param string $userid The pseudonymised user id.
      */
     public function reset_conversation(string $contextid, string $userid): void;
 
     /**
      * Have the brain read one learning unit (stack) aloud.
      *
-     * @param array<string, mixed> $params
+     * @param array $params
      * @return array{audio: string, mimetype: string, voice: string, text: string}
      */
     public function generate_stack_audio(array $params): array;

@@ -59,6 +59,8 @@ final class presenter
 
     /**
      * Whether a call is pending for the resource.
+     *
+     * @param string $status The index status.
      */
     public static function is_inflight(string $status): bool {
         // The pendingreindex status is not in flight: it is a stable
@@ -105,6 +107,9 @@ final class presenter
     /**
      * The full presentational payload of one bit.
      *
+     * @param string $resourceid The resource id.
+     * @param string $status Its index status.
+     * @param int $timemodified When its row last changed (Unix time); 0 when unknown.
      * @return array<string, mixed>
      */
     public static function present(string $resourceid, string $status, int $timemodified = 0): array {

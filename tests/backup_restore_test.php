@@ -19,6 +19,9 @@ namespace mod_tarsuscoach;
 use mod_tarsuscoach\local\activity\settings;
 use mod_tarsuscoach\local\material\resource_id;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\backup_tarsuscoach_activity_structure_step::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\restore_tarsuscoach_activity_structure_step::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\restore_tarsuscoach_activity_task::class)]
 /**
  * A course copied through backup and restore keeps the activity's
  * settings, and its material choices follow the copied material.
@@ -31,9 +34,6 @@ use mod_tarsuscoach\local\material\resource_id;
  * @covers     \restore_tarsuscoach_activity_structure_step
  * @covers     \restore_tarsuscoach_activity_task
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\backup_tarsuscoach_activity_structure_step::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\restore_tarsuscoach_activity_structure_step::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\restore_tarsuscoach_activity_task::class)]
 final class backup_restore_test extends \advanced_testcase {
     #[\Override]
     public static function setUpBeforeClass(): void {

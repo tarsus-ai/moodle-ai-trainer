@@ -83,6 +83,8 @@ final class inclusions
     /**
      * A resource that left the brain leaves every object's scope with it:
      * keeping the choice would silently resurrect it on a later re-index.
+     *
+     * @param string $resourceid The resource id.
      */
     public static function forget_resource(string $resourceid): void {
         platform::db()->delete_records(self::TABLE, ['resourceid' => $resourceid]);

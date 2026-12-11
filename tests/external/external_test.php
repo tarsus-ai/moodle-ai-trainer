@@ -21,6 +21,11 @@ use mod_tarsuscoach\local\activity\settings;
 use mod_tarsuscoach\local\index\status;
 use mod_tarsuscoach\local\material\resource_id;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(base::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(get_feed::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(get_statistics::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(save_settings::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(set_material_included::class)]
 /**
  * The coach's external functions, called the way the page calls them
  * (demo mode answers instead of Tarsus): who may call which, and what
@@ -36,11 +41,6 @@ use mod_tarsuscoach\local\material\resource_id;
  * @covers     \mod_tarsuscoach\external\save_settings
  * @covers     \mod_tarsuscoach\external\set_material_included
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(base::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(get_feed::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(get_statistics::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(save_settings::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(set_material_included::class)]
 final class external_test extends \advanced_testcase {
     /** @var \stdClass The course. */
     private \stdClass $course;

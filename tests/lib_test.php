@@ -18,6 +18,11 @@ namespace mod_tarsuscoach;
 
 use mod_tarsuscoach\local\activity\settings;
 
+#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_add_instance')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_update_instance')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_delete_instance')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_supports')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_reset_userdata')]
 /**
  * The activity's lifecycle and Moodle callbacks: creation with the form's
  * settings, update, deletion, the features and the course reset.
@@ -32,11 +37,6 @@ use mod_tarsuscoach\local\activity\settings;
  * @covers     ::tarsuscoach_supports
  * @covers     ::tarsuscoach_reset_userdata
  */
-#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_add_instance')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_update_instance')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_delete_instance')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_supports')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('tarsuscoach_reset_userdata')]
 final class lib_test extends \advanced_testcase {
     #[\Override]
     public static function setUpBeforeClass(): void {

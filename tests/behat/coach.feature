@@ -29,6 +29,8 @@ Feature: The coach in a course
     And I should see "Build knowledge" in the ".tarsus-mode-switch__group" "css_element"
     And I should see "Live interaction" in the ".tarsus-mode-switch__group" "css_element"
     And ".tarsus-teacher-bar" "css_element" should not exist
+    # Send comes switched off; the coach's script switches it on once it has started.
+    And the "disabled" attribute of ".tarsus-chat-submit" "css_element" should be set
 
   Scenario: A teacher has the teacher tools
     When I am on the "My coach" "mod_tarsuscoach > View" page logged in as "teacher1"

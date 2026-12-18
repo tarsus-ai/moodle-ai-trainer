@@ -4,6 +4,16 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.2.0] – 2026-12-18
+
+A new option for learners who find the language hard.
+
+### Added
+
+- **Adaptive language** *(Adaptive Sprache)* in the activity's settings and in the *Settings* panel above the coach, right after *Accessible content*. When it is on, the AI trainer notices from the learner's own words in *Ask a question*, *Build knowledge* and *Live interaction* when the language is hard for them, and then uses much simpler language – down to a very basic level (CEFR A1), with short sentences and everyday words. It does not ask the learner and does not mention it; the content and the language of the answers stay the same. The option is off for every existing activity and for new ones until a teacher switches it on; course backups and copies keep it.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.1.1] – 2026-12-10
 
 Ready for the Moodle plugins directory. The plugin works as before.

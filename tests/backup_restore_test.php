@@ -117,4 +117,23 @@ final class backup_restore_test extends \advanced_testcase {
             array_values($DB->get_fieldset_select('tarsuscoach_inclusion', 'resourceid', 'tarsuscoachid = ?', [$copy->id]))
         );
     }
+
+    /**
+     * A copy keeps adaptive language, on or off.
+     */
+    public function test_course_copy_keeps_adaptive_language(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $this->getDataGenerator()->create_module('tarsuscoach', ['course' => $course->id, 'name' => 'On', 'adaptivelanguage' => 1]);
+        $this->getDataGenerator()->create_module('tarsuscoach', ['course' => $course->id, 'name' => 'Off']);
+
+        $newcourseid = $this->copy_course($course);
+
+        $on = $DB->get_record('tarsuscoach', ['course' => $newcourseid, 'name' => 'On'], '*', MUST_EXIST);
+        $off = $DB->get_record('tarsuscoach', ['course' => $newcourseid, 'name' => 'Off'], '*', MUST_EXIST);
+        $this->assertTrue(settings::load((int) $on->id)->adaptivelanguage);
+        $this->assertFalse(settings::load((int) $off->id)->adaptivelanguage);
+    }
 }

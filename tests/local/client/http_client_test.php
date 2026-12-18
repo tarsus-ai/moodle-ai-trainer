@@ -107,6 +107,31 @@ final class http_client_test extends \advanced_testcase {
     }
 
     /**
+     * Every generation call sends adaptive_language: 'true' only when the
+     * activity has it, 'false' otherwise; every other field stays as it was.
+     */
+    public function test_generation_fields_carry_adaptive_language(): void {
+        $this->resetAfterTest();
+        $fields = new \ReflectionMethod(http_client::class, 'generation_fields');
+        $client = $this->client();
+        $params = ['contextid' => 'context-1', 'visualaccessibility' => true, 'anticheat' => true, 'resourceids' => ['r-1']];
+
+        foreach (['ask', 'discuss', 'practice', 'learn'] as $state) {
+            $absent = $fields->invoke($client, $params, $state);
+            $off = $fields->invoke($client, $params + ['adaptivelanguage' => false], $state);
+            $on = $fields->invoke($client, $params + ['adaptivelanguage' => true], $state);
+
+            $this->assertSame('false', $absent['adaptive_language'], $state);
+            $this->assertSame($absent, $off, $state);
+            $this->assertSame('true', $on['adaptive_language'], $state);
+            $this->assertSame('true', $on['visual_accessibility'], $state);
+            $this->assertSame('true', $on['anti_cheat'], $state);
+            unset($absent['adaptive_language'], $on['adaptive_language']);
+            $this->assertSame($absent, $on, $state . ': nothing else changes');
+        }
+    }
+
+    /**
      * A call that costs AI credits carries the month's limit, counted from
      * the first of the month like the brain figure, up to now.
      */

@@ -104,6 +104,30 @@ final class lib_test extends \advanced_testcase {
     }
 
     /**
+     * Adaptive language is off for a new activity and stored when the
+     * form ticks it.
+     */
+    public function test_add_instance_stores_adaptive_language(): void {
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course();
+        $default = $this->getDataGenerator()->create_module('tarsuscoach', ['course' => $course->id]);
+        $ticked = $this->getDataGenerator()->create_module('tarsuscoach', [
+            'course' => $course->id,
+            'adaptivelanguage' => 1,
+        ]);
+
+        $this->assertFalse(settings::load((int) $default->id)->adaptivelanguage);
+        $settings = settings::load((int) $ticked->id);
+        $this->assertTrue($settings->adaptivelanguage);
+        $this->assertFalse($settings->visualaccessibility, 'the other checkboxes stay as they were');
+        $this->assertFalse($settings->anticheat);
+
+        $settings->adaptivelanguage = false;
+        $settings->save();
+        $this->assertFalse(settings::load((int) $ticked->id)->adaptivelanguage);
+    }
+
+    /**
      * An update changes the record and the grade item's maximum.
      */
     public function test_update_instance(): void {

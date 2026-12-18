@@ -660,6 +660,9 @@ class http_client implements client_interface
             // The same content for a learner who sees the screen and one
             // who hears it.
             'visual_accessibility' => !empty($params['visualaccessibility']) ? 'true' : 'false',
+            // Simpler language when the learner's own words show that the
+            // language is hard for them.
+            'adaptive_language' => !empty($params['adaptivelanguage']) ? 'true' : 'false',
             'resource_ids' => json_encode(array_values($params['resourceids'] ?? [])),
         ];
     }

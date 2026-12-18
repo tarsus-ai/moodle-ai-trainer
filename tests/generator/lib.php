@@ -51,6 +51,7 @@ class mod_tarsuscoach_generator extends testing_module_generator {
             'voiceinput' => (int) $defaults->voiceinput,
             'referencesenabled' => (int) $defaults->referencesenabled,
             'visualaccessibility' => (int) $defaults->visualaccessibility,
+            'adaptivelanguage' => (int) $defaults->adaptivelanguage,
             'anticheat' => (int) $defaults->anticheat,
             'gifenabled' => (int) $defaults->gifenabled,
             'completionprogress' => 0,

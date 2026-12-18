@@ -30,7 +30,7 @@ use mod_tarsuscoach\local\service\settings_api;
 /** The settings the activity form shares with the coach's settings panel. */
 const TARSUSCOACH_FORM_SETTINGS = [
     'askenabled', 'testenabled', 'buildenabled', 'discussenabled', 'interactiontype', 'voiceinput',
-    'referencesenabled', 'visualaccessibility', 'thinkinglevel', 'dqr', 'industry', 'anticheat',
+    'referencesenabled', 'visualaccessibility', 'adaptivelanguage', 'thinkinglevel', 'dqr', 'industry', 'anticheat',
     'conversationstyle', 'taxonomylevels', 'qtypes1', 'qtypes2', 'qtypes3', 'operators', 'learntempo',
     'learningmethod', 'gifenabled',
 ];
@@ -82,7 +82,7 @@ function tarsuscoach_form_values(stdClass $data): array {
             $values[$name] = $ticked;
         } else if (
             in_array($name, ['askenabled', 'testenabled', 'buildenabled', 'discussenabled', 'voiceinput',
-                'referencesenabled', 'visualaccessibility', 'anticheat', 'gifenabled'], true)
+                'referencesenabled', 'visualaccessibility', 'adaptivelanguage', 'anticheat', 'gifenabled'], true)
         ) {
             $values[$name] = !empty($data->$name);
         } else if (property_exists($data, $name)) {

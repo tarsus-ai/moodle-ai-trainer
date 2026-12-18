@@ -16,13 +16,15 @@
 
 namespace mod_tarsuscoach\local\service;
 
+use mod_tarsuscoach\local\activity\didactics;
 use mod_tarsuscoach\local\activity\settings;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(settings_api::class)]
 /**
  * Adaptive language in the settings panel: a checkbox right after
  * accessible content, off until a teacher ticks it, and kept as it is
- * when the panel does not send it.
+ * when the panel does not send it. Texts of the panel that carry a
+ * value show the value.
  *
  * @package    mod_tarsuscoach
  * @category   test
@@ -91,5 +93,45 @@ final class settings_api_test extends \advanced_testcase {
         $this->assertSame([], $api->apply(['adaptivelanguage' => 0]));
         $this->assertFalse($ticked->adaptivelanguage);
         $this->assertTrue($ticked->visualaccessibility, 'its neighbour stays as it is');
+    }
+
+    /**
+     * The recommended learning pace and the three question-type headings
+     * read as on the settings page; no text of the panel keeps a Moodle
+     * placeholder such as {$a->label}.
+     */
+    public function test_texts_with_a_value(): void {
+        $this->resetAfterTest();
+        $fields = $this->fields(new settings());
+
+        $recommended = 0;
+        foreach ($fields['learntempo']['options'] as $option) {
+            $value = (float) $option['value'];
+            $label = didactics::tempo_label($value);
+            if ($value === didactics::LEARN_TEMPO_DEFAULT) {
+                $recommended++;
+                $label = get_string('learntempo_recommended', 'mod_tarsuscoach', (object) ['label' => $label]);
+            }
+            $this->assertSame($label, $option['label']);
+        }
+        $this->assertSame(1, $recommended, 'one pace is the recommended one');
+
+        foreach ([1 => 'difficulty_easy', 2 => 'difficulty_medium', 3 => 'difficulty_hard'] as $grade => $key) {
+            $heading = get_string(
+                'questiontypes_grade',
+                'mod_tarsuscoach',
+                (object) ['grade' => get_string($key, 'mod_tarsuscoach')]
+            );
+            $this->assertSame($heading, $fields['qtypes' . $grade]['label']);
+        }
+
+        $panel = (new settings_api(new settings()))->describe();
+        $placeholders = [];
+        array_walk_recursive($panel, function ($text) use (&$placeholders): void {
+            if (is_string($text) && str_contains($text, '{$a')) {
+                $placeholders[] = $text;
+            }
+        });
+        $this->assertSame([], $placeholders, 'no text of the panel keeps a placeholder');
     }
 }

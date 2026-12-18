@@ -4,6 +4,16 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.2.1] – 2026-12-18
+
+A small fix in the *Settings* panel above the coach.
+
+### Fixed
+
+- The *Settings* panel above the coach shows the recommended learning pace as *x1 (recommended)* and the question-type headings as *Question types: Easy*, *Medium* and *Hard* – in German *x1 (empfohlen)* and *Fragetypen: Einfach*, *Mittel* and *Schwer*. Until now, it showed `{$a->label} (recommended)` and `Question types: {$a->grade}` there. The activity's settings page was already right, and what is saved does not change.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.2.0] – 2026-12-18
 
 A new option for learners who find the language hard.

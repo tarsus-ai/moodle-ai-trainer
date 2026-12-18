@@ -121,7 +121,7 @@ final class settings_api
             $tempos[] = [
                 'value' => (string) $value,
                 'label' => $value === didactics::LEARN_TEMPO_DEFAULT
-                    ? str_replace('{label}', $label, self::t('learntempo_recommended'))
+                    ? self::t('learntempo_recommended', ['label' => $label])
                     : $label,
             ];
         }
@@ -137,7 +137,7 @@ final class settings_api
             $grades[] = [
                 'name' => 'qtypes' . $grade,
                 'type' => 'multi',
-                'label' => str_replace('{grade}', self::t($key), self::t('questiontypes_grade')),
+                'label' => self::t('questiontypes_grade', ['grade' => self::t($key)]),
                 'help' => $grade === 1 ? self::t('questiontypes_help') : '',
                 'options' => $types,
                 'value' => array_values($s->questiontypes[$grade] ?? []),

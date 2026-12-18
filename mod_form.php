@@ -130,6 +130,12 @@ class mod_tarsuscoach_mod_form extends moodleform_mod {
             get_string('visualaccessibility', 'mod_tarsuscoach'),
             get_string('visualaccessibility_help', 'mod_tarsuscoach')
         );
+        $mform->addElement(
+            'advcheckbox',
+            'adaptivelanguage',
+            get_string('adaptivelanguage', 'mod_tarsuscoach'),
+            get_string('adaptivelanguage_help', 'mod_tarsuscoach')
+        );
 
         // Thinking level: how thoroughly the coach thinks.
         $levels = [];
@@ -274,6 +280,7 @@ class mod_tarsuscoach_mod_form extends moodleform_mod {
         $defaultvalues['voiceinput'] = (int) $settings->voiceinput;
         $defaultvalues['referencesenabled'] = (int) $settings->referencesenabled;
         $defaultvalues['visualaccessibility'] = (int) $settings->visualaccessibility;
+        $defaultvalues['adaptivelanguage'] = (int) $settings->adaptivelanguage;
         $defaultvalues['thinkinglevel'] = $settings->thinkinglevel;
         $defaultvalues['dqr'] = $settings->dqr;
         $defaultvalues['industry'] = $settings->industry;

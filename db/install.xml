@@ -29,6 +29,7 @@
         <FIELD NAME="interactiontype" TYPE="char" LENGTH="32" NOTNULL="true" DEFAULT="trainer-driven" SEQUENCE="false"/>
         <FIELD NAME="thinkinglevel" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="4" SEQUENCE="false"/>
         <FIELD NAME="visualaccessibility" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="adaptivelanguage" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="referencesenabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
         <FIELD NAME="voiceinput" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
         <FIELD NAME="completionprogress" TYPE="int" LENGTH="3" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Completion rule: progress in percent the learner reaches; 0 is off."/>

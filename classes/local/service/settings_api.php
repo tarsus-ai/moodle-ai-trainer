@@ -189,6 +189,13 @@ final class settings_api
                         'help' => self::t('visualaccessibility_help'),
                         'value' => $s->visualaccessibility,
                     ],
+                    [
+                        'name' => 'adaptivelanguage',
+                        'type' => 'checkbox',
+                        'label' => self::t('adaptivelanguage'),
+                        'help' => self::t('adaptivelanguage_help'),
+                        'value' => $s->adaptivelanguage,
+                    ],
                 ]],
                 ['title' => self::t('thinkinglevel'), 'help' => self::t('thinkinglevel_help'), 'fields' => [
                     [
@@ -362,6 +369,7 @@ final class settings_api
         }
         $s->referencesenabled = $bool('referencesenabled', $s->referencesenabled);
         $s->visualaccessibility = $bool('visualaccessibility', $s->visualaccessibility);
+        $s->adaptivelanguage = $bool('adaptivelanguage', $s->adaptivelanguage);
         if (
             array_key_exists('thinkinglevel', $values)
             && in_array((int) $values['thinkinglevel'], settings::THINKING_LEVELS, true)

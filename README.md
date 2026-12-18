@@ -106,7 +106,7 @@ The buttons above the coach open panels that slide in from the right, as in Tars
 | Settings | Evaluation | History |
 |:--:|:--:|:--:|
 | ![Settings panel](docs/screenshots/app/app_teacher_settings.png) | ![Evaluation panel](docs/screenshots/app/app_teacher_evaluation.png) | ![History panel](docs/screenshots/app/app_teacher_history.png) |
-| Modes, interaction type, thinking level, didactics (conversation style, DQR level, target group, taxonomy levels, question types, learning pace), sources, spoken questions and accessible content. Options outside the customer's package are shown locked. The same settings are in the activity's *Settings* page. | Every learner's result, progress and completion, the distribution of results, a filter by group and a CSV export. | One learner's conversation, read only, and how their experience points and learning units grew over the last 30 days. |
+| Modes, interaction type, thinking level, didactics (conversation style, DQR level, target group, taxonomy levels, question types, learning pace), sources, spoken questions, accessible content and adaptive language. Options outside the customer's package are shown locked. The same settings are in the activity's *Settings* page. | Every learner's result, progress and completion, the distribution of results, a filter by group and a CSV export. | One learner's conversation, read only, and how their experience points and learning units grew over the last 30 days. |
 
 | Materials |
 |:--:|
@@ -370,7 +370,7 @@ The plugin writes the details of every failed call to the web server's error log
 
 Changing the connection – leaving demo mode, another server, another brain ID or license key – sends the material the previous brain held to the new one by itself; Moodle says how many after saving.
 
-Per activity, teachers set the modes, the interaction type, the thinking level, the didactics, sources, spoken questions, accessible content and the grade in the activity's settings – or in the *Settings* panel above the coach.
+Per activity, teachers set the modes, the interaction type, the thinking level, the didactics, sources, spoken questions, accessible content, adaptive language and the grade in the activity's settings – or in the *Settings* panel above the coach.
 
 ## Packages, AI credits and the monthly limit
 
@@ -466,6 +466,8 @@ The coach works **without a mouse** and **with screen readers** (NVDA, JAWS, Voi
 - While Tarsus answers, the input field keeps the focus; you never lose your place.
 
 **For teachers:** switch on **Accessible content** *(Barrierefreie Inhalte)* in the activity's settings. Tarsus then describes in words what pictures, diagrams and simulations show, so learners who cannot see them get the same information.
+
+For learners who find the language hard, switch on **Adaptive language** *(Adaptive Sprache)* in the same place. When a learner's own words show that the language is hard for them, Tarsus uses much simpler language – down to a very basic level – in *Ask a question*, *Build knowledge* and *Live interaction*, without asking them.
 
 **Live interaction:** the call itself runs in a page Tarsus provides. Starting it, its frame and the mode around it work with the keyboard and are labelled; the focus moves into the call's frame when it starts.
 

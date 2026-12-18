@@ -76,6 +76,8 @@ final class settings
     public int $thinkinglevel = self::DEFAULT_THINKING_LEVEL;
     /** @var bool Pictures and other visual content come with a description. */
     public bool $visualaccessibility = false;
+    /** @var bool Simpler language when the learner's own words show that the language is hard for them. */
+    public bool $adaptivelanguage = false;
     /** @var bool Learners may look at the sources of an answer. */
     public bool $referencesenabled = true;
     /** @var bool Learners may speak their question in Ask a question. */
@@ -131,6 +133,7 @@ final class settings
             self::DEFAULT_THINKING_LEVEL
         );
         $settings->visualaccessibility = !empty($row['visualaccessibility']);
+        $settings->adaptivelanguage = !empty($row['adaptivelanguage']);
         $settings->referencesenabled = !isset($row['referencesenabled']) || !empty($row['referencesenabled']);
         $settings->voiceinput = !isset($row['voiceinput']) || !empty($row['voiceinput']);
         $settings->learningmethod = didactics::learning_method((string) ($row['learningmethod'] ?? ''));
@@ -163,6 +166,7 @@ final class settings
             'gifenabled' => ['integer', $this->gifenabled ? 1 : 0],
             'thinkinglevel' => ['integer', self::within($this->thinkinglevel, self::THINKING_LEVELS, self::DEFAULT_THINKING_LEVEL)],
             'visualaccessibility' => ['integer', $this->visualaccessibility ? 1 : 0],
+            'adaptivelanguage' => ['integer', $this->adaptivelanguage ? 1 : 0],
             'referencesenabled' => ['integer', $this->referencesenabled ? 1 : 0],
             'voiceinput' => ['integer', $this->voiceinput ? 1 : 0],
             'learningmethod' => ['text', didactics::learning_method($this->learningmethod)],

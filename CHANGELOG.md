@@ -4,6 +4,16 @@ All notable changes to the Tarsus plugin for Moodle. The plugin follows
 [semantic versioning](https://semver.org/); the version is `$plugin->release`
 in `version.php`.
 
+## [2.2.2] – 2026-12-18
+
+A small fix for the *Send* button of the coach.
+
+### Fixed
+
+- *Send* waits until the coach has finished loading. Until now, a click on *Send* in the first moments after the page opened – on a slow connection, a few seconds – led to the page *A required parameter (id) was missing*, and the typed question was lost. Now *Send* stays greyed out for that moment and switches on by itself; what was typed stays in the box.
+
+To update, install the new zip as under [Updating](https://github.com/tarsus-ai/moodle-ai-trainer#updating) in the README. Your settings, the indexed material, the learners' figures and their grades are kept.
+
 ## [2.2.1] – 2026-12-18
 
 A small fix in the *Settings* panel above the coach.

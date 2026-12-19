@@ -125,7 +125,8 @@
                 <button type="button" class="tarsus-btn tarsus-btn--ghost tarsus-voice-toggle tarsus-hidden" data-action="voice-toggle" title="{{#cleanstr}}voice_to_voice, mod_tarsuscoach{{/cleanstr}}" aria-label="{{#cleanstr}}voice_to_voice, mod_tarsuscoach{{/cleanstr}}"><span data-region="voice-toggle-mic">{{{icons.mic}}}</span><span class="tarsus-hidden" data-region="voice-toggle-text">{{{icons.keyboard}}}</span><span class="tarsus-voice-toggle__label" data-region="voice-toggle-label">{{#cleanstr}}voice_to_voice, mod_tarsuscoach{{/cleanstr}}</span></button>
                 {{/voice}}
                 <button class="tarsus-btn tarsus-btn--primary tarsus-practice-next tarsus-hidden" type="button" data-action="next"><span data-region="practice-label">{{#cleanstr}}practice_start, mod_tarsuscoach{{/cleanstr}}</span><span class="tarsus-practice-next__icon">{{{icons.send}}}</span><span class="tarsus-spinner tarsus-spinner--light tarsus-hidden" data-region="next-spinner" aria-hidden="true"></span></button>
-                <button class="tarsus-btn tarsus-btn--primary tarsus-chat-submit" type="submit"><span class="tarsus-spinner tarsus-spinner--light tarsus-hidden" data-region="send-spinner" aria-hidden="true"></span><span>{{#cleanstr}}send, mod_tarsuscoach{{/cleanstr}}</span>{{{icons.send}}}</button>
+                {{! Send starts switched off; the coach's script switches it on once it handles it. A click before that would leave the page. }}
+                <button class="tarsus-btn tarsus-btn--primary tarsus-chat-submit" type="submit" disabled><span class="tarsus-spinner tarsus-spinner--light tarsus-hidden" data-region="send-spinner" aria-hidden="true"></span><span>{{#cleanstr}}send, mod_tarsuscoach{{/cleanstr}}</span>{{{icons.send}}}</button>
             </div>
         </div>
     </form>
